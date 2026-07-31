@@ -1,4 +1,6 @@
-# WireType
+# wire-type
+
+`wire-type` 是 WireType 输入法项目的源码仓库。
 
 WireType 正在实验一种“音首形辅码”中文输入方案：先输入拼音首字母，再按需追加可读部件的首字母。
 
