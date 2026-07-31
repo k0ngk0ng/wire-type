@@ -4,7 +4,7 @@
 
 WireType 正在实验一种“音首形辅码”中文输入方案：先输入拼音首字母，再按需追加可读部件的首字母。
 
-当前实现方向是从零开发 Rust 共享核心，只支持 macOS 和 Windows；Rime 仅作为参考，不作为运行或构建依赖。
+当前实现方向是从零开发 Rust 共享核心，只支持 macOS 和 Windows。
 
 设计文档从 [specs/README.md](./specs/README.md) 开始。
 
@@ -74,3 +74,7 @@ make windows-package-development
 ```
 
 正式编码规则见 [specs/encoding-v1.md](./specs/encoding-v1.md)。当前已经生成 macOS universal 开发包和 Windows x64/ARM64 开发包，但两者都不能替代实体键盘、真实应用、正式签名和干净机器验收；完整边界见 [specs/implementation-status.md](./specs/implementation-status.md)。
+
+## 提供灵感的项目
+
+- [Rime](https://rime.im/)
