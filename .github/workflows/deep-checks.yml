@@ -1,0 +1,77 @@
+name: Deep safety and ABI checks
+
+on:
+  schedule:
+    - cron: "43 19 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  miri:
+    name: Miri core state machine
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+        with:
+          components: miri
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo +nightly miri setup
+      - name: Run core tests except the 100k-event stress case
+        run: >-
+          cargo +nightly miri test -p wiretype-core --
+          --skip one_hundred_thousand_events_are_deterministic_and_preserve_invariants
+
+  sanitizer:
+    name: ${{ matrix.sanitizer }}Sanitizer
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - sanitizer: Address
+            flag: address
+            cargo_args: ""
+          - sanitizer: Thread
+            flag: thread
+            cargo_args: -Zbuild-std
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+        with:
+          components: rust-src
+          targets: x86_64-unknown-linux-gnu
+      - uses: Swatinem/rust-cache@v2
+      - name: Run selected concurrency and state tests
+        env:
+          RUSTFLAGS: -Zsanitizer=${{ matrix.flag }}
+          RUSTDOCFLAGS: -Zsanitizer=${{ matrix.flag }}
+        run: >-
+          cargo +nightly test
+          ${{ matrix.cargo_args }}
+          --target x86_64-unknown-linux-gnu
+          -p wiretype-core
+          -p wiretype-user-data
+
+  abi-compilers:
+    name: C ABI on Rust ${{ matrix.toolchain }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        toolchain: ["1.87.0", stable, nightly]
+    env:
+      RUSTUP_TOOLCHAIN: ${{ matrix.toolchain }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ matrix.toolchain }}
+      - uses: Swatinem/rust-cache@v2
+      - name: Compile header consumers and exercise exported ownership
+        run: make ffi-smoke

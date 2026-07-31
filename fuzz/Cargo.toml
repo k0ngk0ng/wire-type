@@ -1,0 +1,29 @@
+[package]
+name = "wiretype-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+wiretype-dictionary = { path = "../crates/wiretype-dictionary", default-features = false }
+
+[[bin]]
+name = "runtime_header"
+path = "fuzz_targets/runtime_header.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "runtime_file"
+path = "fuzz_targets/runtime_file.rs"
+test = false
+doc = false
+bench = false
+
+[workspace]
+members = ["."]

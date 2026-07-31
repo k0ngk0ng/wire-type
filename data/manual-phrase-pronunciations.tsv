@@ -1,0 +1,104 @@
+# word	is_primary	syllables	note
+银行	1	yin2 hang2	金融机构
+行长	1	hang2 zhang3	银行或行业负责人
+行业	1	hang2 ye4	行业读音
+行家	1	hang2 jia1	熟练的人
+行为	1	xing2 wei2	行动或举止
+重庆	1	chong2 qing4	地名
+重复	1	chong2 fu4	再次出现
+重新	1	chong2 xin1	再次开始
+重量	1	zhong4 liang4	轻重的量
+重要	1	zhong4 yao4	重要读音
+音乐	1	yin1 yue4	音乐读音
+乐器	1	yue4 qi4	乐器读音
+快乐	1	kuai4 le4	快乐读音
+长江	1	chang2 jiang1	河流名
+长大	1	zhang3 da4	成长
+校长	1	xiao4 zhang3	学校负责人
+长度	1	chang2 du4	长短的量
+朝阳	1	zhao1 yang2	早晨的太阳
+朝阳	0	chao2 yang2	地名或朝向太阳
+朝代	1	chao2 dai4	历史朝代
+朝气	1	zhao1 qi4	蓬勃气象
+朝鲜	1	chao2 xian3	国家名
+便宜	1	pian2 yi2	价格低
+方便	1	fang1 bian4	便利
+首都	1	shou3 du1	国家中心城市
+都城	1	du1 cheng2	都城读音
+给予	1	ji3 yu3	给予读音
+了解	1	liao3 jie3	知道或理解
+着火	1	zhao2 huo3	燃烧
+看着	1	kan4 zhe5	持续状态助词
+着重	1	zhuo2 zhong4	强调
+着急	1	zhao2 ji2	焦急
+睡着	1	shui4 zhao2	进入睡眠
+处理	1	chu3 li3	办理或解决
+处长	1	chu4 zhang3	职务名
+到处	1	dao4 chu4	各处
+数字	1	shu4 zi4	数字读音
+数据	1	shu4 ju4	数据读音
+数落	1	shu3 luo5	责备
+参加	1	can1 jia1	加入
+参差	1	cen1 ci1	长短不齐
+人参	1	ren2 shen1	药材
+差别	1	cha1 bie2	不同
+差不多	1	cha4 bu4 duo1	大致相同
+出差	1	chu1 chai1	因公外出
+西藏	1	xi1 zang4	自治区名
+藏族	1	zang4 zu2	民族名
+收藏	1	shou1 cang2	收集保存
+厦门	1	xia4 men2	城市名
+大厦	1	da4 sha4	高层建筑
+薄荷	1	bo4 he5	植物名
+薄弱	1	bo2 ruo4	不强
+薄片	1	bao2 pian4	很薄的片
+曾经	1	ceng2 jing1	过去发生过
+曾孙	1	zeng1 sun1	亲属称谓
+秘鲁	1	bi4 lu3	国家名
+秘密	1	mi4 mi4	秘密读音
+干净	1	gan1 jing4	清洁
+能干	1	neng2 gan4	有能力
+干部	1	gan4 bu4	干部读音
+爱好	1	ai4 hao4	兴趣
+好奇	1	hao4 qi2	感到新奇
+教室	1	jiao4 shi4	上课房间
+教书	1	jiao1 shu1	从事教学
+调节	1	tiao2 jie2	调整
+声调	1	sheng1 diao4	语音声调
+调查	1	diao4 cha2	调查读音
+弹琴	1	tan2 qin2	演奏琴
+子弹	1	zi3 dan4	弹药
+似乎	1	si4 hu1	似乎读音
+似的	1	shi4 de5	助词结构
+假期	1	jia4 qi1	休假期间
+真假	1	zhen1 jia3	真与假
+系鞋带	1	ji4 xie2 dai4	打结固定鞋带
+转弯	1	zhuan3 wan1	改变方向
+转动	1	zhuan4 dong4	旋转
+倒车	1	dao4 che1	车辆后退
+跌倒	1	die1 dao3	摔倒
+背包	1	bei1 bao1	背负包袋
+背景	1	bei4 jing3	背景读音
+供给	1	gong1 ji3	供应
+提供	1	ti2 gong1	供给他人
+露面	1	lou4 mian4	在人前出现
+露水	1	lu4 shui3	凝结水珠
+粘贴	1	zhan1 tie1	贴附
+游乐器	1	you2 le4 qi4	游乐设施，不按“乐器”切分
+派人参加	1	pai4 ren2 can1 jia1	“人”和“参加”分属不同词段
+旅行家	1	lv3 xing2 jia1	“旅行”和“家”组合，不按“行家”切分
+飞行家	1	fei1 xing2 jia1	“飞行”和“家”组合，不按“行家”切分
+执行长	1	zhi2 xing2 zhang3	职务名，不按“行长”切分
+弹弹琴	1	tan2 tan2 qin2	两个“弹”都读 tan2
+弹拨乐器	1	tan2 bo1 yue4 qi4	弹拨类乐器
+弹奏乐器	1	tan2 zou4 yue4 qi4	弹奏类乐器
+弹拔乐器	1	tan2 ba2 yue4 qi4	jieba 原词条写法，按弹奏语义处理
+发行业	1	fa1 xing2 ye4	“发行”和“业”组合，不按“行业”切分
+乐器行	1	yue4 qi4 hang2	经营乐器的商行
+多重调节	1	duo1 chong2 tiao2 jie2	“多重”读 chong2
+重叠重复	1	chong2 die2 chong2 fu4	两个“重”都读 chong2
+中国人民银行总行	1	zhong1 guo2 ren2 min2 yin2 hang2 zong3 hang2	“总行”读 zong3 hang2
+农业银行总行	1	nong2 ye4 yin2 hang2 zong3 hang2	“总行”读 zong3 hang2
+商业银行总行	1	shang1 ye4 yin2 hang2 zong3 hang2	“总行”读 zong3 hang2
+招商银行深圳宝安支行	1	zhao1 shang1 yin2 hang2 shen1 zhen4 bao3 an1 zhi1 hang2	“支行”读 zhi1 hang2
+银行行印	1	yin2 hang2 hang2 yin4	银行的行印

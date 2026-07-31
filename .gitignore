@@ -1,0 +1,19 @@
+.cache/
+__pycache__/
+*.py[cod]
+.venv/
+
+# Generated databases, dictionaries, and reports
+/data/*.sqlite3
+/data/*.wtd
+/reports/all-characters*/
+/reports/character-audit-v1/
+/reports/characters-500/
+/reports/licenses/
+/reports/phrase-analysis-v*/
+/reports/wildcard-analysis-v*/
+/reports/*.xlsx
+
+# Build and packaging outputs
+/target/
+/dist/

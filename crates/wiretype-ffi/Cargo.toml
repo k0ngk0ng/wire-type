@@ -1,0 +1,17 @@
+[package]
+name = "wiretype-ffi"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+wiretype-core = { path = "../wiretype-core" }
+wiretype-diagnostics = { path = "../wiretype-diagnostics" }
+wiretype-dictionary = { path = "../wiretype-dictionary", default-features = false }
+wiretype-settings = { path = "../wiretype-settings" }
+wiretype-user-data = { path = "../wiretype-user-data" }

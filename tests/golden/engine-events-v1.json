@@ -1,0 +1,9 @@
+[
+  { "type": "focus-in" },
+  { "type": "key", "event": { "key": { "character": "y" } } },
+  { "type": "key", "event": { "key": { "character": "h" } } },
+  { "type": "key", "event": { "key": "down" } },
+  { "type": "key", "event": { "key": "space" } },
+  { "type": "key", "event": { "key": { "character": "," } } },
+  { "type": "focus-out" }
+]

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>TISInputSourceID</key>
+  <string>com.k0ngk0ng.inputmethod.WireType</string>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>en</string>
+  <key>CFBundleExecutable</key>
+  <string>WireType</string>
+  <key>CFBundleIdentifier</key>
+  <string>com.k0ngk0ng.inputmethod.WireType</string>
+  <key>CFBundleInfoDictionaryVersion</key>
+  <string>6.0</string>
+  <key>CFBundleName</key>
+  <string>WireType</string>
+  <key>CFBundleDisplayName</key>
+  <string>WireType 音首形辅码</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleShortVersionString</key>
+  <string>0.1.0</string>
+  <key>CFBundleVersion</key>
+  <string>3</string>
+  <key>LSMinimumSystemVersion</key>
+  <string>13.0</string>
+  <key>LSUIElement</key>
+  <true/>
+  <key>NSPrincipalClass</key>
+  <string>NSApplication</string>
+  <key>InputMethodConnectionName</key>
+  <string>WireType_Connection</string>
+  <key>InputMethodServerControllerClass</key>
+  <string>WireTypeInputController</string>
+  <key>InputMethodServerDelegateClass</key>
+  <string>WireTypeInputController</string>
+  <key>TICapsLockLanguageSwitchCapable</key>
+  <true/>
+  <key>ComponentInputModeDict</key>
+  <dict>
+    <key>tsInputModeListKey</key>
+    <dict>
+      <key>com.k0ngk0ng.inputmethod.WireType.Hans</key>
+      <dict>
+        <key>TISInputSourceID</key>
+        <string>com.k0ngk0ng.inputmethod.WireType.Hans</string>
+        <key>TISIntendedLanguage</key>
+        <string>zh-Hans</string>
+        <key>tsInputModeCharacterRepertoireKey</key>
+        <array>
+          <string>Hans</string>
+          <string>Hant</string>
+        </array>
+        <key>tsInputModeDefaultStateKey</key>
+        <true/>
+        <key>tsInputModeIsVisibleKey</key>
+        <true/>
+        <key>tsInputModePrimaryInScriptKey</key>
+        <true/>
+        <key>tsInputModeScriptKey</key>
+        <string>smUnicodeScript</string>
+      </dict>
+    </dict>
+    <key>tsVisibleInputModeOrderedArrayKey</key>
+    <array>
+      <string>com.k0ngk0ng.inputmethod.WireType.Hans</string>
+    </array>
+  </dict>
+</dict>
+</plist>

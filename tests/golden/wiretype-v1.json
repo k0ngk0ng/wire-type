@@ -1,0 +1,2668 @@
+{
+  "format_version": 1,
+  "scheme_version": "wiretype-v1",
+  "schema_version": 4,
+  "metadata": {
+    "dictionary_cjk_count": "9565",
+    "generator_version": "wiretype-python-v4",
+    "jieba_cjk_lexicon_count": "348974",
+    "schema_version": "4",
+    "source_jieba_dict_txt_commit": "67fa2e36e72f69d9134b8a1037b83fbb070b9775",
+    "source_jieba_dict_txt_distribution_class": "product-candidate",
+    "source_jieba_dict_txt_distribution_note": "Redistribution requires preserving the jieba MIT notice.",
+    "source_jieba_dict_txt_license": "MIT",
+    "source_jieba_dict_txt_sha256": "7197c3211ddd98962b036cdf40324d1ea2bfaa12bd028e68faa70111a88e12a8",
+    "source_make_me_a_hanzi_dictionary_txt_commit": "bddc96d41bef78427ed0e034e9f7e31d71fd1b92",
+    "source_make_me_a_hanzi_dictionary_txt_distribution_class": "legal-review-required",
+    "source_make_me_a_hanzi_dictionary_txt_distribution_note": "Generated decomposition data requires LGPL notice, relinking/source compliance analysis, and final review before product distribution.",
+    "source_make_me_a_hanzi_dictionary_txt_license": "LGPL-3.0-or-later",
+    "source_make_me_a_hanzi_dictionary_txt_sha256": "744bb05d5b0742e9ee35c37791f94d56a173349b3367569e7ca11e510364d203",
+    "source_opencc_stcharacters_txt_commit": "81223ed87ae53283ef518e2deac34b7971f8a39e",
+    "source_opencc_stcharacters_txt_distribution_class": "product-candidate",
+    "source_opencc_stcharacters_txt_distribution_note": "Redistribution requires the Apache-2.0 license and notices.",
+    "source_opencc_stcharacters_txt_license": "Apache-2.0",
+    "source_opencc_stcharacters_txt_sha256": "81c27e6364fd164181276197b9215cf95f7f12a050aa207375248a5badf8d6fc",
+    "source_opencc_tscharacters_txt_commit": "81223ed87ae53283ef518e2deac34b7971f8a39e",
+    "source_opencc_tscharacters_txt_distribution_class": "product-candidate",
+    "source_opencc_tscharacters_txt_distribution_note": "Redistribution requires the Apache-2.0 license and notices.",
+    "source_opencc_tscharacters_txt_license": "Apache-2.0",
+    "source_opencc_tscharacters_txt_sha256": "737c21c66f55a419dd6956cb3089476cdefc5a36877452631617696df1e5d925",
+    "source_phrase-pinyin-data_pinyin_txt_commit": "cee0ed6e6e4898580cafd2bd5e3723e20b214aa0",
+    "source_phrase-pinyin-data_pinyin_txt_distribution_class": "legal-review-required",
+    "source_phrase-pinyin-data_pinyin_txt_distribution_note": "The repository is MIT, but its documented upstream pronunciation sources require a final transitive attribution review.",
+    "source_phrase-pinyin-data_pinyin_txt_license": "MIT; upstream source attributions documented by project",
+    "source_phrase-pinyin-data_pinyin_txt_sha256": "dcc769607c220b312fea3e71cb63421298b4b891b1f7356a95ab58f2c96fff81"
+  },
+  "character_codes": [
+    {
+      "character": "上",
+      "variant_index": 0,
+      "code": "sby",
+      "variant_kind": "primary",
+      "pronunciation": "shang",
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0,
+      "source": "wiretype-v1-readable-fallback",
+      "explanation": "primary readable character code"
+    },
+    {
+      "character": "乐",
+      "variant_index": 0,
+      "code": "lpx",
+      "variant_kind": "primary",
+      "pronunciation": "le",
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0,
+      "source": "wiretype-v1-readable-fallback",
+      "explanation": "primary readable character code"
+    },
+    {
+      "character": "乐",
+      "variant_index": 1,
+      "code": "ypx",
+      "variant_kind": "pronunciation-alias",
+      "pronunciation": "yue",
+      "is_primary": 0,
+      "is_default": 1,
+      "match_cost": 1,
+      "source": "phrase-pinyin-data-derived",
+      "explanation": "common pronunciation alias"
+    },
+    {
+      "character": "休",
+      "variant_index": 0,
+      "code": "xrm",
+      "variant_kind": "primary",
+      "pronunciation": "xiu",
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0,
+      "source": "wiretype-v1-readable-fallback",
+      "explanation": "primary readable character code"
+    },
+    {
+      "character": "北",
+      "variant_index": 0,
+      "code": "bb",
+      "variant_kind": "primary",
+      "pronunciation": "bei",
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0,
+      "source": "wiretype-v1-readable-fallback",
+      "explanation": "primary readable character code"
+    },
+    {
+      "character": "发",
+      "variant_index": 0,
+      "code": "fy",
+      "variant_kind": "primary",
+      "pronunciation": "fa",
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0,
+      "source": "wiretype-v1-readable-fallback",
+      "explanation": "primary readable character code"
+    },
+    {
+      "character": "女",
+      "variant_index": 0,
+      "code": "nv",
+      "variant_kind": "primary",
+      "pronunciation": "nv",
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0,
+      "source": "wiretype-v1-readable-fallback",
+      "explanation": "primary readable character code"
+    },
+    {
+      "character": "好",
+      "variant_index": 0,
+      "code": "hnz",
+      "variant_kind": "primary",
+      "pronunciation": "hao",
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0,
+      "source": "wiretype-v1-readable-fallback",
+      "explanation": "primary readable character code"
+    },
+    {
+      "character": "学",
+      "variant_index": 0,
+      "code": "xxmz",
+      "variant_kind": "primary",
+      "pronunciation": "xue",
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0,
+      "source": "wiretype-v1-readable-fallback",
+      "explanation": "primary readable character code"
+    },
+    {
+      "character": "想",
+      "variant_index": 0,
+      "code": "xxxmm",
+      "variant_kind": "primary",
+      "pronunciation": "xiang",
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0,
+      "source": "wiretype-v1-readable-fallback",
+      "explanation": "primary readable character code"
+    },
+    {
+      "character": "想",
+      "variant_index": 1,
+      "code": "xmmx",
+      "variant_kind": "decomposition-alias",
+      "pronunciation": "xiang",
+      "is_primary": 0,
+      "is_default": 1,
+      "match_cost": 1,
+      "source": "wiretype-manual-character-variants-v1",
+      "explanation": "直接按“木、目、心”拆，不先输入“相”"
+    },
+    {
+      "character": "明",
+      "variant_index": 0,
+      "code": "mry",
+      "variant_kind": "primary",
+      "pronunciation": "ming",
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0,
+      "source": "wiretype-v1-readable-fallback",
+      "explanation": "primary readable character code"
+    },
+    {
+      "character": "有",
+      "variant_index": 0,
+      "code": "yy",
+      "variant_kind": "primary",
+      "pronunciation": "you",
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0,
+      "source": "wiretype-v1-readable-fallback",
+      "explanation": "primary readable character code"
+    },
+    {
+      "character": "游",
+      "variant_index": 0,
+      "code": "ysyfz",
+      "variant_kind": "primary",
+      "pronunciation": "you",
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0,
+      "source": "wiretype-v1-readable-fallback",
+      "explanation": "primary readable character code"
+    },
+    {
+      "character": "游",
+      "variant_index": 1,
+      "code": "ysfz",
+      "variant_kind": "decomposition-alias",
+      "pronunciation": "you",
+      "is_primary": 0,
+      "is_default": 1,
+      "match_cost": 1,
+      "source": "wiretype-manual-character-variants-v1",
+      "explanation": "跳过不易命名的斿，保留最熟悉的水、方、子"
+    },
+    {
+      "character": "照",
+      "variant_index": 0,
+      "code": "zzhrzdk",
+      "variant_kind": "primary",
+      "pronunciation": "zhao",
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0,
+      "source": "wiretype-v1-readable-fallback",
+      "explanation": "primary readable character code"
+    },
+    {
+      "character": "照",
+      "variant_index": 1,
+      "code": "zrdkh",
+      "variant_kind": "decomposition-alias",
+      "pronunciation": "zhao",
+      "is_primary": 0,
+      "is_default": 1,
+      "match_cost": 1,
+      "source": "wiretype-manual-character-variants-v1",
+      "explanation": "按“昭”的下层部件和灬所代表的火拆"
+    },
+    {
+      "character": "给",
+      "variant_index": 0,
+      "code": "gshjkry",
+      "variant_kind": "primary",
+      "pronunciation": "gei",
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0,
+      "source": "wiretype-v1-readable-fallback",
+      "explanation": "primary readable character code"
+    },
+    {
+      "character": "给",
+      "variant_index": 1,
+      "code": "jshjkry",
+      "variant_kind": "pronunciation-alias",
+      "pronunciation": "ji",
+      "is_primary": 0,
+      "is_default": 1,
+      "match_cost": 1,
+      "source": "phrase-pinyin-data-derived",
+      "explanation": "common pronunciation alias"
+    },
+    {
+      "character": "行",
+      "variant_index": 0,
+      "code": "xing",
+      "variant_kind": "primary",
+      "pronunciation": "xing",
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0,
+      "source": "wiretype-v1-readable-fallback",
+      "explanation": "primary readable character code"
+    },
+    {
+      "character": "行",
+      "variant_index": 1,
+      "code": "hang",
+      "variant_kind": "pronunciation-alias",
+      "pronunciation": "hang",
+      "is_primary": 0,
+      "is_default": 1,
+      "match_cost": 1,
+      "source": "phrase-pinyin-data-derived",
+      "explanation": "common pronunciation alias"
+    },
+    {
+      "character": "行",
+      "variant_index": 2,
+      "code": "heng",
+      "variant_kind": "pronunciation-alias",
+      "pronunciation": "heng",
+      "is_primary": 0,
+      "is_default": 0,
+      "match_cost": 3,
+      "source": "phrase-pinyin-data-derived",
+      "explanation": "rare pronunciation alias; disabled by default"
+    },
+    {
+      "character": "街",
+      "variant_index": 0,
+      "code": "jxgtt",
+      "variant_kind": "primary",
+      "pronunciation": "jie",
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0,
+      "source": "wiretype-v1-readable-fallback",
+      "explanation": "primary readable character code"
+    },
+    {
+      "character": "街",
+      "variant_index": 1,
+      "code": "jxtt",
+      "variant_kind": "decomposition-alias",
+      "pronunciation": "jie",
+      "is_primary": 0,
+      "is_default": 1,
+      "match_cost": 1,
+      "source": "wiretype-manual-character-variants-v1",
+      "explanation": "把圭直接拆为两个“土”"
+    },
+    {
+      "character": "调",
+      "variant_index": 0,
+      "code": "dyzjtk",
+      "variant_kind": "primary",
+      "pronunciation": "diao",
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0,
+      "source": "wiretype-v1-readable-fallback",
+      "explanation": "primary readable character code"
+    },
+    {
+      "character": "调",
+      "variant_index": 1,
+      "code": "tyzjtk",
+      "variant_kind": "pronunciation-alias",
+      "pronunciation": "tiao",
+      "is_primary": 0,
+      "is_default": 1,
+      "match_cost": 1,
+      "source": "phrase-pinyin-data-derived",
+      "explanation": "common pronunciation alias"
+    },
+    {
+      "character": "赢",
+      "variant_index": 0,
+      "code": "ymrbwkt",
+      "variant_kind": "primary",
+      "pronunciation": "ying",
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0,
+      "source": "wiretype-v1-readable-fallback",
+      "explanation": "primary readable character code"
+    },
+    {
+      "character": "赢",
+      "variant_index": 1,
+      "code": "ywkybf",
+      "variant_kind": "decomposition-alias",
+      "pronunciation": "ying",
+      "is_primary": 0,
+      "is_default": 1,
+      "match_cost": 1,
+      "source": "wiretype-manual-character-variants-v1",
+      "explanation": "常见“亡口月贝凡”记形顺序"
+    },
+    {
+      "character": "部",
+      "variant_index": 0,
+      "code": "bpylk",
+      "variant_kind": "primary",
+      "pronunciation": "bu",
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0,
+      "source": "wiretype-v1-readable-fallback",
+      "explanation": "primary readable character code"
+    },
+    {
+      "character": "部",
+      "variant_index": 1,
+      "code": "blky",
+      "variant_kind": "decomposition-alias",
+      "pronunciation": "bu",
+      "is_primary": 0,
+      "is_default": 1,
+      "match_cost": 1,
+      "source": "wiretype-manual-character-variants-v1",
+      "explanation": "把咅直接拆为“立、口”，阝按右耳旁“邑”解释"
+    },
+    {
+      "character": "重",
+      "variant_index": 0,
+      "code": "zqlps",
+      "variant_kind": "primary",
+      "pronunciation": "zhong",
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0,
+      "source": "wiretype-v1-readable-fallback",
+      "explanation": "primary readable character code"
+    },
+    {
+      "character": "重",
+      "variant_index": 1,
+      "code": "cqlps",
+      "variant_kind": "pronunciation-alias",
+      "pronunciation": "chong",
+      "is_primary": 0,
+      "is_default": 1,
+      "match_cost": 1,
+      "source": "phrase-pinyin-data-derived",
+      "explanation": "common pronunciation alias"
+    },
+    {
+      "character": "长",
+      "variant_index": 0,
+      "code": "zhang",
+      "variant_kind": "primary",
+      "pronunciation": "zhang",
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0,
+      "source": "wiretype-v1-readable-fallback",
+      "explanation": "primary readable character code"
+    },
+    {
+      "character": "长",
+      "variant_index": 1,
+      "code": "chang",
+      "variant_kind": "pronunciation-alias",
+      "pronunciation": "chang",
+      "is_primary": 0,
+      "is_default": 1,
+      "match_cost": 1,
+      "source": "phrase-pinyin-data-derived",
+      "explanation": "common pronunciation alias"
+    }
+  ],
+  "character_pronunciations": [
+    {
+      "character": "上",
+      "pronunciation_index": 0,
+      "pinyin": "shang",
+      "initial": "s",
+      "source": "make-me-a-hanzi",
+      "evidence_frequency": 178096,
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0
+    },
+    {
+      "character": "乐",
+      "pronunciation_index": 0,
+      "pinyin": "le",
+      "initial": "l",
+      "source": "make-me-a-hanzi",
+      "evidence_frequency": 14839,
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0
+    },
+    {
+      "character": "乐",
+      "pronunciation_index": 1,
+      "pinyin": "yue",
+      "initial": "y",
+      "source": "phrase-pinyin-data-derived",
+      "evidence_frequency": 12310,
+      "is_primary": 0,
+      "is_default": 1,
+      "match_cost": 1
+    },
+    {
+      "character": "乐",
+      "pronunciation_index": 2,
+      "pinyin": "lao",
+      "initial": "l",
+      "source": "phrase-pinyin-data-derived",
+      "evidence_frequency": 40,
+      "is_primary": 0,
+      "is_default": 0,
+      "match_cost": 3
+    },
+    {
+      "character": "休",
+      "pronunciation_index": 0,
+      "pinyin": "xiu",
+      "initial": "x",
+      "source": "make-me-a-hanzi",
+      "evidence_frequency": 9190,
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0
+    },
+    {
+      "character": "北",
+      "pronunciation_index": 0,
+      "pinyin": "bei",
+      "initial": "b",
+      "source": "make-me-a-hanzi",
+      "evidence_frequency": 131090,
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0
+    },
+    {
+      "character": "发",
+      "pronunciation_index": 0,
+      "pinyin": "fa",
+      "initial": "f",
+      "source": "make-me-a-hanzi",
+      "evidence_frequency": 258832,
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0
+    },
+    {
+      "character": "女",
+      "pronunciation_index": 0,
+      "pinyin": "nv",
+      "initial": "n",
+      "source": "make-me-a-hanzi",
+      "evidence_frequency": 57627,
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0
+    },
+    {
+      "character": "好",
+      "pronunciation_index": 0,
+      "pinyin": "hao",
+      "initial": "h",
+      "source": "make-me-a-hanzi",
+      "evidence_frequency": 74639,
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0
+    },
+    {
+      "character": "学",
+      "pronunciation_index": 0,
+      "pinyin": "xue",
+      "initial": "x",
+      "source": "make-me-a-hanzi",
+      "evidence_frequency": 91535,
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0
+    },
+    {
+      "character": "想",
+      "pronunciation_index": 0,
+      "pinyin": "xiang",
+      "initial": "x",
+      "source": "make-me-a-hanzi",
+      "evidence_frequency": 30876,
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0
+    },
+    {
+      "character": "明",
+      "pronunciation_index": 0,
+      "pinyin": "ming",
+      "initial": "m",
+      "source": "make-me-a-hanzi",
+      "evidence_frequency": 28916,
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0
+    },
+    {
+      "character": "有",
+      "pronunciation_index": 0,
+      "pinyin": "you",
+      "initial": "y",
+      "source": "make-me-a-hanzi",
+      "evidence_frequency": 295501,
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0
+    },
+    {
+      "character": "游",
+      "pronunciation_index": 0,
+      "pinyin": "you",
+      "initial": "y",
+      "source": "make-me-a-hanzi",
+      "evidence_frequency": 5790,
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0
+    },
+    {
+      "character": "照",
+      "pronunciation_index": 0,
+      "pinyin": "zhao",
+      "initial": "z",
+      "source": "make-me-a-hanzi",
+      "evidence_frequency": 5490,
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0
+    },
+    {
+      "character": "给",
+      "pronunciation_index": 0,
+      "pinyin": "gei",
+      "initial": "g",
+      "source": "make-me-a-hanzi",
+      "evidence_frequency": 7274,
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0
+    },
+    {
+      "character": "给",
+      "pronunciation_index": 1,
+      "pinyin": "ji",
+      "initial": "j",
+      "source": "phrase-pinyin-data-derived",
+      "evidence_frequency": 6942,
+      "is_primary": 0,
+      "is_default": 1,
+      "match_cost": 1
+    },
+    {
+      "character": "行",
+      "pronunciation_index": 0,
+      "pinyin": "xing",
+      "initial": "x",
+      "source": "make-me-a-hanzi",
+      "evidence_frequency": 172844,
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0
+    },
+    {
+      "character": "行",
+      "pronunciation_index": 1,
+      "pinyin": "hang",
+      "initial": "h",
+      "source": "phrase-pinyin-data-derived",
+      "evidence_frequency": 27659,
+      "is_primary": 0,
+      "is_default": 1,
+      "match_cost": 1
+    },
+    {
+      "character": "行",
+      "pronunciation_index": 2,
+      "pinyin": "heng",
+      "initial": "h",
+      "source": "phrase-pinyin-data-derived",
+      "evidence_frequency": 117,
+      "is_primary": 0,
+      "is_default": 0,
+      "match_cost": 3
+    },
+    {
+      "character": "街",
+      "pronunciation_index": 0,
+      "pinyin": "jie",
+      "initial": "j",
+      "source": "make-me-a-hanzi",
+      "evidence_frequency": 8795,
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0
+    },
+    {
+      "character": "调",
+      "pronunciation_index": 0,
+      "pinyin": "diao",
+      "initial": "d",
+      "source": "make-me-a-hanzi",
+      "evidence_frequency": 24792,
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0
+    },
+    {
+      "character": "调",
+      "pronunciation_index": 1,
+      "pinyin": "tiao",
+      "initial": "t",
+      "source": "phrase-pinyin-data-derived",
+      "evidence_frequency": 24004,
+      "is_primary": 0,
+      "is_default": 1,
+      "match_cost": 1
+    },
+    {
+      "character": "赢",
+      "pronunciation_index": 0,
+      "pinyin": "ying",
+      "initial": "y",
+      "source": "make-me-a-hanzi",
+      "evidence_frequency": 1543,
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0
+    },
+    {
+      "character": "部",
+      "pronunciation_index": 0,
+      "pinyin": "bu",
+      "initial": "b",
+      "source": "make-me-a-hanzi",
+      "evidence_frequency": 82525,
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0
+    },
+    {
+      "character": "重",
+      "pronunciation_index": 0,
+      "pinyin": "zhong",
+      "initial": "z",
+      "source": "make-me-a-hanzi",
+      "evidence_frequency": 113832,
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0
+    },
+    {
+      "character": "重",
+      "pronunciation_index": 1,
+      "pinyin": "chong",
+      "initial": "c",
+      "source": "phrase-pinyin-data-derived",
+      "evidence_frequency": 27393,
+      "is_primary": 0,
+      "is_default": 1,
+      "match_cost": 1
+    },
+    {
+      "character": "长",
+      "pronunciation_index": 0,
+      "pinyin": "zhang",
+      "initial": "z",
+      "source": "make-me-a-hanzi",
+      "evidence_frequency": 110737,
+      "is_primary": 1,
+      "is_default": 1,
+      "match_cost": 0
+    },
+    {
+      "character": "长",
+      "pronunciation_index": 1,
+      "pinyin": "chang",
+      "initial": "c",
+      "source": "phrase-pinyin-data-derived",
+      "evidence_frequency": 71646,
+      "is_primary": 0,
+      "is_default": 1,
+      "match_cost": 1
+    }
+  ],
+  "phrase_codes": [
+    {
+      "word": "快乐",
+      "pronunciation_index": 0,
+      "syllables_json": "[\"kuai4\", \"le4\"]",
+      "initials": "kl",
+      "code": "klxpgxd",
+      "shape_suffix": "xpgxd",
+      "source": "manual-override",
+      "source_priority": 0,
+      "note": "快乐读音",
+      "is_primary": 1,
+      "match_cost": 0
+    },
+    {
+      "word": "朝阳",
+      "pronunciation_index": 0,
+      "syllables_json": "[\"zhao1\", \"yang2\"]",
+      "initials": "zy",
+      "code": "zygyyrsrs",
+      "shape_suffix": "gyyrsrs",
+      "source": "manual-override",
+      "source_priority": 0,
+      "note": "早晨的太阳",
+      "is_primary": 1,
+      "match_cost": 0
+    },
+    {
+      "word": "朝阳",
+      "pronunciation_index": 1,
+      "syllables_json": "[\"chao2\", \"yang2\"]",
+      "initials": "cy",
+      "code": "cygyyrsrs",
+      "shape_suffix": "gyyrsrs",
+      "source": "manual-override",
+      "source_priority": 0,
+      "note": "地名或朝向太阳",
+      "is_primary": 0,
+      "match_cost": 1
+    },
+    {
+      "word": "行为",
+      "pronunciation_index": 0,
+      "syllables_json": "[\"xing2\", \"wei2\"]",
+      "initials": "xw",
+      "code": "xwidnlgd",
+      "shape_suffix": "idnlgd",
+      "source": "manual-override",
+      "source_priority": 0,
+      "note": "行动或举止",
+      "is_primary": 1,
+      "match_cost": 0
+    },
+    {
+      "word": "重复",
+      "pronunciation_index": 0,
+      "syllables_json": "[\"chong2\", \"fu4\"]",
+      "initials": "cf",
+      "code": "cfqrlrpzs",
+      "shape_suffix": "qrlrpzs",
+      "source": "manual-override",
+      "source_priority": 0,
+      "note": "再次出现",
+      "is_primary": 1,
+      "match_cost": 0
+    },
+    {
+      "word": "重庆",
+      "pronunciation_index": 0,
+      "syllables_json": "[\"chong2\", \"qing4\"]",
+      "initials": "cq",
+      "code": "cqqgldps",
+      "shape_suffix": "qgldps",
+      "source": "manual-override",
+      "source_priority": 0,
+      "note": "地名",
+      "is_primary": 1,
+      "match_cost": 0
+    },
+    {
+      "word": "银行",
+      "pronunciation_index": 0,
+      "syllables_json": "[\"yin2\", \"hang2\"]",
+      "initials": "yh",
+      "code": "yhjigng",
+      "shape_suffix": "jigng",
+      "source": "manual-override",
+      "source_priority": 0,
+      "note": "金融机构",
+      "is_primary": 1,
+      "match_cost": 0
+    },
+    {
+      "word": "长江",
+      "pronunciation_index": 0,
+      "syllables_json": "[\"chang2\", \"jiang1\"]",
+      "initials": "cj",
+      "code": "cjhsagng",
+      "shape_suffix": "hsagng",
+      "source": "manual-override",
+      "source_priority": 0,
+      "note": "河流名",
+      "is_primary": 1,
+      "match_cost": 0
+    },
+    {
+      "word": "长江大桥",
+      "pronunciation_index": 0,
+      "syllables_json": "[\"chang2\", \"jiang1\", \"dà\", \"qiáo\"]",
+      "initials": "cjdq",
+      "code": "cjdqhsamagqnygpd",
+      "shape_suffix": "hsamagqnygpd",
+      "source": "manual-segment-fallback",
+      "source_priority": 15,
+      "note": "composed from unambiguous manual segments: 长江",
+      "is_primary": 1,
+      "match_cost": 0
+    },
+    {
+      "word": "音乐",
+      "pronunciation_index": 0,
+      "syllables_json": "[\"yin1\", \"yue4\"]",
+      "initials": "yy",
+      "code": "yyipnx",
+      "shape_suffix": "ipnx",
+      "source": "manual-override",
+      "source_priority": 0,
+      "note": "音乐读音",
+      "is_primary": 1,
+      "match_cost": 0
+    }
+  ],
+  "lexicon": [
+    {
+      "word": "中华人民共和国",
+      "frequency": 9989,
+      "part_of_speech": "ns",
+      "tier": "proper-name",
+      "script_class": "simplified"
+    },
+    {
+      "word": "中国",
+      "frequency": 129470,
+      "part_of_speech": "ns",
+      "tier": "core",
+      "script_class": "simplified"
+    },
+    {
+      "word": "了",
+      "frequency": 883634,
+      "part_of_speech": "ul",
+      "tier": "single",
+      "script_class": "simplified"
+    },
+    {
+      "word": "徐志摩",
+      "frequency": 40,
+      "part_of_speech": "nr",
+      "tier": "proper-name",
+      "script_class": "simplified"
+    },
+    {
+      "word": "银行",
+      "frequency": 7684,
+      "part_of_speech": "n",
+      "tier": "core",
+      "script_class": "simplified"
+    }
+  ],
+  "scripts": [
+    {
+      "character": "么",
+      "script_class": "ambiguous"
+    },
+    {
+      "character": "发",
+      "script_class": "simplified"
+    },
+    {
+      "character": "后",
+      "script_class": "simplified"
+    },
+    {
+      "character": "国",
+      "script_class": "simplified"
+    },
+    {
+      "character": "國",
+      "script_class": "traditional"
+    },
+    {
+      "character": "後",
+      "script_class": "traditional"
+    },
+    {
+      "character": "發",
+      "script_class": "traditional"
+    }
+  ],
+  "component_normalizations": [
+    {
+      "component": "⺈",
+      "normalized_character": "刀",
+      "normalized_name": "刀",
+      "code": "d",
+      "source": "wiretype-curated-components-v1",
+      "examples_json": "[\"鱼\", \"象\", \"色\", \"负\", \"争\"]"
+    },
+    {
+      "component": "⺊",
+      "normalized_character": "卜",
+      "normalized_name": "卜",
+      "code": "b",
+      "source": "wiretype-curated-components-v1",
+      "examples_json": "[\"上\", \"占\", \"睿\", \"卢\", \"卤\"]"
+    },
+    {
+      "component": "⺌",
+      "normalized_character": "小",
+      "normalized_name": "小",
+      "code": "x",
+      "source": "wiretype-curated-components-v1",
+      "examples_json": "[\"当\", \"光\", \"尚\", \"锁\", \"肖\"]"
+    },
+    {
+      "component": "⺍",
+      "normalized_character": "小",
+      "normalized_name": "小",
+      "code": "x",
+      "source": "wiretype-curated-components-v1",
+      "examples_json": "[\"应\", \"学\", \"觉\", \"兴\", \"佥\"]"
+    },
+    {
+      "component": "⺮",
+      "normalized_character": "竹",
+      "normalized_name": "竹",
+      "code": "z",
+      "source": "wiretype-curated-components-v1",
+      "examples_json": "[\"等\", \"笑\", \"第\", \"管\", \"算\"]"
+    },
+    {
+      "component": "⺼",
+      "normalized_character": "肉",
+      "normalized_name": "肉",
+      "code": "r",
+      "source": "wiretype-curated-components-v1",
+      "examples_json": "[\"能\", \"脸\", \"背\", \"股\", \"脚\"]"
+    },
+    {
+      "component": "亻",
+      "normalized_character": "人",
+      "normalized_name": "人",
+      "code": "r",
+      "source": "wiretype-curated-components-v1",
+      "examples_json": "[\"他\", \"你\", \"但\", \"使\", \"便\"]"
+    },
+    {
+      "component": "刂",
+      "normalized_character": "刀",
+      "normalized_name": "刀",
+      "code": "d",
+      "source": "wiretype-curated-components-v1",
+      "examples_json": "[\"到\", \"副\", \"则\", \"别\", \"剑\"]"
+    },
+    {
+      "component": "忄",
+      "normalized_character": "心",
+      "normalized_name": "心",
+      "code": "x",
+      "source": "wiretype-curated-components-v1",
+      "examples_json": "[\"快\", \"性\", \"怕\", \"忙\", \"惊\"]"
+    },
+    {
+      "component": "扌",
+      "normalized_character": "手",
+      "normalized_name": "手",
+      "code": "s",
+      "source": "wiretype-curated-components-v1",
+      "examples_json": "[\"我\", \"把\", \"才\", \"打\", \"按\"]"
+    },
+    {
+      "component": "氵",
+      "normalized_character": "水",
+      "normalized_name": "水",
+      "code": "s",
+      "source": "wiretype-curated-components-v1",
+      "examples_json": "[\"没\", \"法\", \"派\", \"清\", \"涓\"]"
+    },
+    {
+      "component": "犭",
+      "normalized_character": "犬",
+      "normalized_name": "犬",
+      "code": "q",
+      "source": "wiretype-curated-components-v1",
+      "examples_json": "[\"狗\", \"犯\", \"猛\", \"猪\", \"独\"]"
+    },
+    {
+      "component": "礻",
+      "normalized_character": "示",
+      "normalized_name": "示",
+      "code": "s",
+      "source": "wiretype-curated-components-v1",
+      "examples_json": "[\"神\", \"礼\", \"社\", \"视\", \"福\"]"
+    },
+    {
+      "component": "纟",
+      "normalized_character": "丝",
+      "normalized_name": "丝",
+      "code": "s",
+      "source": "wiretype-curated-components-v1",
+      "examples_json": "[\"给\", \"约\", \"经\", \"红\", \"级\"]"
+    },
+    {
+      "component": "艹",
+      "normalized_character": "草",
+      "normalized_name": "草",
+      "code": "c",
+      "source": "wiretype-curated-components-v1",
+      "examples_json": "[\"若\", \"花\", \"茶\", \"满\", \"藏\"]"
+    },
+    {
+      "component": "衤",
+      "normalized_character": "衣",
+      "normalized_name": "衣",
+      "code": "y",
+      "source": "wiretype-curated-components-v1",
+      "examples_json": "[\"被\", \"初\", \"补\", \"袍\", \"袖\"]"
+    },
+    {
+      "component": "讠",
+      "normalized_character": "言",
+      "normalized_name": "言",
+      "code": "y",
+      "source": "wiretype-curated-components-v1",
+      "examples_json": "[\"说\", \"让\", \"话\", \"该\", \"谁\"]"
+    },
+    {
+      "component": "钅",
+      "normalized_character": "金",
+      "normalized_name": "金",
+      "code": "j",
+      "source": "wiretype-curated-components-v1",
+      "examples_json": "[\"钱\", \"锛\", \"镇\", \"铁\", \"铺\"]"
+    },
+    {
+      "component": "饣",
+      "normalized_character": "食",
+      "normalized_name": "食",
+      "code": "s",
+      "source": "wiretype-curated-components-v1",
+      "examples_json": "[\"饭\", \"饮\", \"馆\", \"饿\", \"饶\"]"
+    }
+  ],
+  "encoding_failures": [
+    {
+      "entry_type": "character",
+      "reason": "missing-primary-pinyin",
+      "count": 1
+    },
+    {
+      "entry_type": "phrase",
+      "reason": "missing-character-pronunciation",
+      "count": 701
+    }
+  ],
+  "queries": [
+    {
+      "name": "single_prefix",
+      "query": "mr",
+      "results": [
+        {
+          "text": "们",
+          "code": "mrm",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "simplified",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "明",
+          "code": "mry",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "冒",
+          "code": "mrm",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "脉",
+          "code": "mrys",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "simplified",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "每日",
+          "code": "mrmi",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "明日",
+          "code": "mrriy",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "膜",
+          "code": "mrmctrd",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "每人",
+          "code": "mrmen",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "名人",
+          "code": "mrxekn",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "门人",
+          "code": "mreenn",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        }
+      ]
+    },
+    {
+      "name": "unknown_character_initial",
+      "query": "ury",
+      "results": [
+        {
+          "text": "他",
+          "code": "tryg",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 1,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "会",
+          "code": "hryes",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "simplified",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 1,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "全",
+          "code": "qry",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 1,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "明",
+          "code": "mry",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 1,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "有人",
+          "code": "yryen",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 1,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "仅",
+          "code": "jry",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "simplified",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 1,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "信",
+          "code": "xry",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 1,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "似",
+          "code": "sryr",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 1,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "代",
+          "code": "dry",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 1,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "竟然",
+          "code": "jryrehrq",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "character-fallback",
+          "wildcard_cost": 1,
+          "match_cost": 0,
+          "segment_rank": 1
+        }
+      ]
+    },
+    {
+      "name": "literal_u",
+      "query": "yu",
+      "results": [
+        {
+          "text": "月",
+          "code": "yue",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "鱼",
+          "code": "yu",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "simplified",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "曰",
+          "code": "yue",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "玉",
+          "code": "yu",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "雨",
+          "code": "yu",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "羽",
+          "code": "yu",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "聿",
+          "code": "yu",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "肀",
+          "code": "yu",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "龠",
+          "code": "yue",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "有",
+          "code": "yy",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 1,
+          "match_cost": 0,
+          "segment_rank": 1
+        }
+      ]
+    },
+    {
+      "name": "bank",
+      "query": "yh",
+      "results": [
+        {
+          "text": "以后",
+          "code": "yhrk",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "银行",
+          "code": "yhjigng",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "manual-override",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "用户",
+          "code": "yhoung",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "议会",
+          "code": "yhyryydeysp",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "沿海",
+          "code": "yhssjmkm",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "烟",
+          "code": "yhywd",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "simplified",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "一会",
+          "code": "yhiryes",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "移",
+          "code": "yhdxx",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "友好",
+          "code": "yhynz",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "一回",
+          "code": "yhiwk",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        }
+      ]
+    },
+    {
+      "name": "chongqing",
+      "query": "cq",
+      "results": [
+        {
+          "text": "出去",
+          "code": "cqctqs",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "采取",
+          "code": "cqzemy",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "长期",
+          "code": "cqhqaynggyb",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "重庆",
+          "code": "cqqgldps",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "manual-override",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "春秋",
+          "code": "cqrhh",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "初期",
+          "code": "cqyqdygyb",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "猜",
+          "code": "cqq",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "城墙",
+          "code": "cqttcsdtghyhwk",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "城区",
+          "code": "cqtxcydpgy",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "从前",
+          "code": "cqrhryyyd",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        }
+      ]
+    },
+    {
+      "name": "yangtze_bridge",
+      "query": "cjdq",
+      "results": [
+        {
+          "text": "长江大桥",
+          "code": "cjdqhsamagqnygpd",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "manual-segment-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        }
+      ]
+    },
+    {
+      "name": "chaoyang_primary",
+      "query": "zy",
+      "results": [
+        {
+          "text": "着",
+          "code": "zym",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "主要",
+          "code": "zydxwn",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "这样",
+          "code": "zycmwy",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "再",
+          "code": "zyrjt",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "重要",
+          "code": "zyqxlnps",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "manual-override",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "正",
+          "code": "zyz",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "作用",
+          "code": "zyroznpgxyyb",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "职业",
+          "code": "zyeyzkb",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "之一",
+          "code": "zydi",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "资源",
+          "code": "zycsbybcqqbs",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        }
+      ]
+    },
+    {
+      "name": "chaoyang_alias",
+      "query": "cy",
+      "results": [
+        {
+          "text": "除",
+          "code": "cyyr",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "初",
+          "code": "cyd",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "采用",
+          "code": "cyzomng",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "产业",
+          "code": "cytyhc",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "参与",
+          "code": "cysyds",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "差",
+          "code": "cyg",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "处于",
+          "code": "cyzebj",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "词",
+          "code": "cysk",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "simplified",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "陈",
+          "code": "cydqxyg",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "simplified",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "成员",
+          "code": "cydkgby",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        }
+      ]
+    },
+    {
+      "name": "mixed_lengths",
+      "query": "xx",
+      "results": [
+        {
+          "text": "想",
+          "code": "xxxmm",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "学校",
+          "code": "xxxmmjzlytbp",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "学",
+          "code": "xxmz",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "simplified",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "学习",
+          "code": "xxxbmz",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "信息",
+          "code": "xxrzyx",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "性",
+          "code": "xxs",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "型",
+          "code": "xxtkdyg",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "消息",
+          "code": "xxszxxxr",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "现象",
+          "code": "xxwdjks",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "心想",
+          "code": "xxixnxmm",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        }
+      ]
+    },
+    {
+      "name": "decomposition_alias",
+      "query": "xmm",
+      "results": [
+        {
+          "text": "相",
+          "code": "xmm",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "校名",
+          "code": "xmmxjklytbp",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "闲",
+          "code": "xmm",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "simplified",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "相貌",
+          "code": "xmmzmmbe",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "笑眯眯",
+          "code": "xmmzmmymmpd",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "写明",
+          "code": "xmmryyy",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "校门",
+          "code": "xmmejnlytbp",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "相面",
+          "code": "xmmiman",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "橡木",
+          "code": "xmmuxdks",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "眩目",
+          "code": "xmmux",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        }
+      ]
+    },
+    {
+      "name": "two_wildcards",
+      "query": "uu",
+      "results": [
+        {
+          "text": "月",
+          "code": "yue",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 1,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "无",
+          "code": "wu",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "simplified",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 1,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "入",
+          "code": "ru",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 1,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "鱼",
+          "code": "yu",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "simplified",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 1,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "黄",
+          "code": "huang",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "simplified",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 1,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "曰",
+          "code": "yue",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 1,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "足",
+          "code": "zu",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 1,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "土",
+          "code": "tu",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 1,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "火",
+          "code": "huo",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 1,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "血",
+          "code": "xue",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 1,
+          "match_cost": 0,
+          "segment_rank": 1
+        }
+      ]
+    },
+    {
+      "name": "traditional_mode",
+      "query": "f",
+      "script_mode": "traditional",
+      "results": [
+        {
+          "text": "分",
+          "code": "fbd",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "副",
+          "code": "ffdykt",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "法",
+          "code": "fsqts",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "法律",
+          "code": "flscqyts",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 2
+        },
+        {
+          "text": "非",
+          "code": "fei",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "放",
+          "code": "ffp",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "反",
+          "code": "fcy",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "方法",
+          "code": "ffasnqgts",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 2
+        },
+        {
+          "text": "方",
+          "code": "fang",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "方式",
+          "code": "fsayngg",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 2
+        }
+      ]
+    },
+    {
+      "name": "all_scripts",
+      "query": "f",
+      "script_mode": "all",
+      "results": [
+        {
+          "text": "发展",
+          "code": "fzysy",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 2
+        },
+        {
+          "text": "分",
+          "code": "fbd",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "副",
+          "code": "ffdykt",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "法",
+          "code": "fsqts",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "方面",
+          "code": "fmainagn",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 2
+        },
+        {
+          "text": "发现",
+          "code": "fxywj",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 2
+        },
+        {
+          "text": "法律",
+          "code": "flscqyts",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 2
+        },
+        {
+          "text": "发生",
+          "code": "fsyheng",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 2
+        },
+        {
+          "text": "发",
+          "code": "fy",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "simplified",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "非",
+          "code": "fei",
+          "kind": "character",
+          "tier": "single",
+          "script_class": "common",
+          "source": "wiretype-v1-readable-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        }
+      ]
+    },
+    {
+      "name": "proper_name_enabled",
+      "query": "xzm",
+      "include_proper_names": true,
+      "results": [
+        {
+          "text": "校长",
+          "code": "xzmhjalnygtbp",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "manual-override",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "写作",
+          "code": "xzmryzypxyyb",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "相助",
+          "code": "xzmqmlyy",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "瞎子",
+          "code": "xzmihgfkssye",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "西直门",
+          "code": "xzmisemny",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 0
+        },
+        {
+          "text": "闲着",
+          "code": "xzmymm",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "闲置",
+          "code": "xzmwmzsmy",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "写字",
+          "code": "xzmgyzy",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "相撞",
+          "code": "xzmsmtll",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "common",
+          "source": "phrase-pinyin-data",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        },
+        {
+          "text": "写照",
+          "code": "xzmzyhyrzdk",
+          "kind": "phrase",
+          "tier": "core",
+          "script_class": "simplified",
+          "source": "character-fallback",
+          "wildcard_cost": 0,
+          "match_cost": 0,
+          "segment_rank": 1
+        }
+      ]
+    },
+    {
+      "name": "extended_enabled",
+      "query": "zhrmghg",
+      "include_extended": true,
+      "results": []
+    }
+  ]
+}

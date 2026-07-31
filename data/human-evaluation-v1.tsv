@@ -1,0 +1,61 @@
+kind	text	category	expected_initials	expected_code	expected_alias_codes_json	expected_components_json	expected_source	explanation
+character	明	左右	m	mry	[]	["日","月"]	character-code-variants	m(明音首)+r(日)+y(月)
+character	好	左右	h	hnz	[]	["女","子"]	character-code-variants	h(好音首)+n(女)+z(子)
+character	你	左右/部件归一	n	nredx	[]	["亻","尔","⺈","小"]	character-code-variants	n(你音首)+r(亻→人)+e(尔)+d(⺈→刀)+x(小)
+character	河	左右/部件归一	h	hskdky	[]	["氵","可","丁","口","一"]	character-code-variants	h(河音首)+s(氵→水)+k(可)+d(丁)+k(口)+y(一)
+character	情	左右/部件归一	q	qxq	[]	["忄","青"]	character-code-variants	q(情音首)+x(忄→心)+q(青)
+character	语	左右/部件归一	y	yywwke	[]	["讠","吾","五","口","二"]	character-code-variants	y(语音首)+y(讠→言)+w(吾)+w(五)+k(口)+e(二)
+character	银	左右/部件归一	y	yjg	[]	["钅","艮"]	character-code-variants	y(银音首)+j(钅→金)+g(艮)
+character	桥	左右/递进拆分	q	qmqypd	[]	["木","乔","夭","丿","大"]	character-code-variants	q(桥音首)+m(木)+q(乔)+y(夭)+p(丿)+d(大)
+character	思	上下	s	stx	[]	["田","心"]	character-code-variants	s(思音首)+t(田)+x(心)
+character	花	上下/部件归一	h	hchrb	[]	["艹","化","亻","匕"]	character-code-variants	h(花音首)+c(艹→草)+h(化)+r(亻→人)+b(匕)
+character	草	上下/递进拆分	c	cczrs	[]	["艹","早","日","十"]	character-code-variants	c(草音首)+c(艹→草)+z(早)+r(日)+s(十)
+character	苗	上下	m	mct	[]	["艹","田"]	character-code-variants	m(苗音首)+c(艹→草)+t(田)
+character	学	上下/部件归一	x	xxmz	[]	["⺍","冖","子"]	character-code-variants	x(学音首)+x(⺍→小)+m(冖)+z(子)
+character	要	上下	y	yxn	[]	["覀","女"]	character-code-variants	y(要音首)+x(覀)+n(女)
+character	家	上下	j	jgs	[]	["宀","豕"]	character-code-variants	j(家音首)+g(宀)+s(豕)
+character	国	全包围	g	gwy	[]	["囗","玉"]	character-code-variants	g(国音首)+w(囗)+y(玉)
+character	问	上包围	w	wmk	[]	["门","口"]	character-code-variants	w(问音首)+m(门)+k(口)
+character	间	上包围	j	jmr	[]	["门","日"]	character-code-variants	j(间音首)+m(门)+r(日)
+character	近	左下包围	j	jcj	[]	["辶","斤"]	character-code-variants	j(近音首)+c(辶)+j(斤)
+character	远	左下包围	y	ycyee	[]	["辶","元","二","儿"]	character-code-variants	y(远音首)+c(辶)+y(元)+e(二)+e(儿)
+character	床	左上包围	c	cgm	[]	["广","木"]	character-code-variants	c(床音首)+g(广)+m(木)
+character	店	左上包围/递进拆分	d	dgzbk	[]	["广","占","⺊","口"]	character-code-variants	d(店音首)+g(广)+z(占)+b(⺊→卜)+k(口)
+character	园	全包围/递进拆分	y	ywyee	[]	["囗","元","二","儿"]	character-code-variants	y(园音首)+w(囗)+y(元)+e(二)+e(儿)
+character	人	独体/拼音后备	r	ren	[]	[]	character-code-variants	r(人音首)；无稳定可读形码，继续完整拼音得到 ren
+character	本	穿插	b	bmy	[]	["木","一"]	character-code-variants	b(本音首)+m(木)+y(一)
+character	长	拼音后备/多音	z	zhang	["chang"]	[]	character-code-variants	z(长音首)；无稳定可读形码，继续完整拼音得到 zhang
+character	乐	穿插/多音	l	lpx	["ypx"]	["丿","小"]	character-code-variants	l(乐音首)+p(丿)+x(小)
+character	行	独体/拼音后备/多音	x	xing	["hang"]	[]	character-code-variants	x(行音首)；无稳定可读形码，继续完整拼音得到 xing
+character	重	上下/多音	z	zqlps	["cqlps"]	["千","里","丿","十"]	character-code-variants	z(重音首)+q(千)+l(里)+p(丿)+s(十)
+character	朝	左右/多音	c	cgysrs	["zgysrs"]	["龺","月","十","日","十"]	character-code-variants	c(朝音首)+g(龺)+y(月)+s(十)+r(日)+s(十)
+phrase	你好	日常二字词	nh	nhrnezdx	[]	[]	phrase-pinyin-data	先输入全词音首 nh；需要消歧时再按字轮流追加形码 rnezdx
+phrase	中国	日常二字词	zg	zgkwsy	[]	[]	phrase-pinyin-data	先输入全词音首 zg；需要消歧时再按字轮流追加形码 kwsy
+phrase	输入法	三字词	srf	srfcusyqjtysryyd	[]	[]	character-fallback	先输入全词音首 srf；需要消歧时再按字轮流追加形码 cusyqjtysryyd
+phrase	明天	日常二字词	mt	mtryyd	[]	[]	character-fallback	先输入全词音首 mt；需要消歧时再按字轮流追加形码 ryyd
+phrase	学习	日常二字词	xx	xxxbmz	[]	[]	character-fallback	先输入全词音首 xx；需要消歧时再按字轮流追加形码 xbmz
+phrase	工作	日常二字词	gz	gzornzgpxyyb	[]	[]	character-fallback	先输入全词音首 gz；需要消歧时再按字轮流追加形码 ornzgpxyyb
+phrase	时间	日常二字词	sj	sjrmcr	[]	[]	phrase-pinyin-data	先输入全词音首 sj；需要消歧时再按字轮流追加形码 rmcr
+phrase	朝阳	词级多音别名	zy	zygyyrsrs	["cygyyrsrs"]	[]	manual-override	先输入全词音首 zy；需要消歧时再按字轮流追加形码 gyyrsrs
+phrase	电脑	日常二字词	dn	dnyrgtxqyp	[]	[]	character-fallback	先输入全词音首 dn；需要消歧时再按字轮流追加形码 yrgtxqyp
+phrase	手机	日常二字词	sj	sjhmoju	[]	[]	character-fallback	先输入全词音首 sj；需要消歧时再按字轮流追加形码 hmoju
+phrase	数据库	三字词	sjk	sjklsgpjcmhngsk	[]	[]	phrase-pinyin-data	先输入全词音首 sjk；需要消歧时再按字轮流追加形码 lsgpjcmhngsk
+phrase	人工智能	四字词	rgzn	rgzneozsnnrrgsbkb	[]	[]	character-fallback	先输入全词音首 rgzn；需要消歧时再按字轮流追加形码 eozsnnrrgsbkb
+phrase	操作系统	四字词	czxt	czxtsrpszzmcpptmxykyskyekb	[]	[]	character-fallback	先输入全词音首 czxt；需要消歧时再按字轮流追加形码 srpszzmcpptmxykyskyekb
+phrase	软件开发	四字扩展词	rjkf	rjkfcryyqng	[]	[]	character-fallback	先输入全词音首 rjkf；需要消歧时再按字轮流追加形码 cryyqng
+phrase	北京	常用地名	bj	bjbtkx	[]	[]	phrase-pinyin-data	先输入全词音首 bj；需要消歧时再按字轮流追加形码 btkx
+phrase	上海	常用地名	sh	shbsymm	[]	[]	phrase-pinyin-data	先输入全词音首 sh；需要消歧时再按字轮流追加形码 bsymm
+phrase	厦门	地名多音	xm	xmcexnyzz	[]	[]	manual-override	先输入全词音首 xm；需要消歧时再按字轮流追加形码 cexnyzz
+phrase	西藏	地名多音	xz	xziczqcqg	[]	[]	manual-override	先输入全词音首 xz；需要消歧时再按字轮流追加形码 iczqcqg
+phrase	银行	多音词	yh	yhjigng	[]	[]	manual-override	先输入全词音首 yh；需要消歧时再按字轮流追加形码 jigng
+phrase	重庆	地名多音	cq	cqqgldps	[]	[]	manual-override	先输入全词音首 cq；需要消歧时再按字轮流追加形码 qgldps
+phrase	音乐	多音词	yy	yyipnx	[]	[]	manual-override	先输入全词音首 yy；需要消歧时再按字轮流追加形码 ipnx
+phrase	长江	地名多音	cj	cjhsagng	[]	[]	manual-override	先输入全词音首 cj；需要消歧时再按字轮流追加形码 hsagng
+phrase	长江大桥	四字/片段读音传播	cjdq	cjdqhsamagqnygpd	[]	[]	manual-segment-fallback	先输入全词音首 cjdq；需要消歧时再按字轮流追加形码 hsamagqnygpd
+phrase	行业	多音词	hy	hyiyng	[]	[]	manual-override	先输入全词音首 hy；需要消歧时再按字轮流追加形码 iyng
+phrase	行家	多音词	hj	hjignsg	[]	[]	manual-override	先输入全词音首 hj；需要消歧时再按字轮流追加形码 ignsg
+phrase	行长	多音词	hz	hzihnagng	[]	[]	manual-override	先输入全词音首 hz；需要消歧时再按字轮流追加形码 ihnagng
+phrase	重新	多音词	cx	cxqqljplsyx	[]	[]	manual-override	先输入全词音首 cx；需要消歧时再按字轮流追加形码 qqljplsyx
+phrase	重复	多音词	cf	cfqrlrpzs	[]	[]	manual-override	先输入全词音首 cf；需要消歧时再按字轮流追加形码 qrlrpzs
+phrase	乐器	多音词	yq	yqpkxkqkk	[]	[]	manual-override	先输入全词音首 yq；需要消歧时再按字轮流追加形码 pkxkqkk
+phrase	便宜	多音词	py	pyrggqyyyyyp	[]	[]	manual-override	先输入全词音首 py；需要消歧时再按字轮流追加形码 rggqyyyyyp

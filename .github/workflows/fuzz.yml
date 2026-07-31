@@ -1,0 +1,44 @@
+name: Scheduled fuzzing
+
+on:
+  schedule:
+    - cron: "17 18 * * 2,5"
+  workflow_dispatch:
+    inputs:
+      seconds_per_target:
+        description: Seconds to fuzz each target
+        required: false
+        default: "300"
+
+permissions:
+  contents: read
+
+jobs:
+  runtime-dictionary:
+    name: Runtime dictionary byte streams
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FUZZ_SECONDS: ${{ inputs.seconds_per_target || '300' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: fuzz -> target
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-fuzz
+      - name: Fuzz the pure WTD header parser
+        run: cargo +nightly fuzz run runtime_header -- -max_total_time="$FUZZ_SECONDS" -print_final_stats=1
+      - name: Fuzz complete WTD file loading
+        run: cargo +nightly fuzz run runtime_file -- -max_total_time="$FUZZ_SECONDS" -print_final_stats=1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runtime-dictionary-fuzz-state
+          path: |
+            fuzz/corpus
+            fuzz/artifacts
+          if-no-files-found: ignore
+          retention-days: 14

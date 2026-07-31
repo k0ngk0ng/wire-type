@@ -1,0 +1,36 @@
+[workspace]
+members = [
+    "crates/wiretype-core",
+    "crates/wiretype-diagnostics",
+    "crates/wiretype-encoder",
+    "crates/wiretype-dictionary",
+    "crates/wiretype-user-data",
+    "crates/wiretype-ffi",
+    "crates/wiretype-settings",
+    "tools/wiretype-cli",
+    "platforms/windows",
+    "platforms/windows-settings",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.87"
+
+[workspace.dependencies]
+anyhow = "1.0.100"
+clap = { version = "4.6.4", features = ["derive"] }
+memmap2 = "0.9.9"
+rusqlite = { version = "0.37.0", default-features = false, features = ["backup", "bundled"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.145"
+sha2 = "0.10.9"
+thiserror = "2.0.17"
+windows = "0.62.2"
+windows-core = "0.62.2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
