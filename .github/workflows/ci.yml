@@ -192,7 +192,7 @@ jobs:
           components: llvm-tools-preview
           targets: x86_64-pc-windows-msvc,aarch64-pc-windows-msvc
       - uses: Swatinem/rust-cache@v2
-      - uses: taiki-e/install-action@v2
+      - uses: taiki-e/install-action@v2.85.3
         with:
           tool: cargo-xwin@0.19.2
       - name: Cross-build both Windows architectures
