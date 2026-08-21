@@ -33,7 +33,7 @@ jobs:
         run: cargo +nightly fuzz run runtime_header -- -max_total_time="$FUZZ_SECONDS" -print_final_stats=1
       - name: Fuzz complete WTD file loading
         run: cargo +nightly fuzz run runtime_file -- -max_total_time="$FUZZ_SECONDS" -print_final_stats=1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: runtime-dictionary-fuzz-state

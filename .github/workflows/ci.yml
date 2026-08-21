@@ -26,7 +26,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Generate reproducible data artifacts
         run: make runtime-dictionary
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: wiretype-generated-data
           path: |
@@ -118,7 +118,7 @@ jobs:
         run: platforms/macos/scripts/test-install-transaction.sh
       - name: Archive app bundle
         run: ditto -c -k --keepParent dist/macos/WireType.app dist/macos/WireType-universal.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: WireType-macOS-universal-unsigned
           path: dist/macos/WireType-universal.zip
@@ -169,7 +169,7 @@ jobs:
         run: >-
           & platforms/windows/scripts/test-install-transaction.ps1
           -PackageRoot dist/windows
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: WireType-Windows-x64-unsigned
           path: |
@@ -210,7 +210,7 @@ jobs:
           make windows-package-development
           cd dist/windows/development
           sha256sum -c SHA256SUMS.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: WireType-Windows-x64-arm64-unsigned
           path: dist/windows
