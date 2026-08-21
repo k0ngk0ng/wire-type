@@ -33,7 +33,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Generate reproducible data artifacts
         run: make runtime-dictionary
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: wiretype-generated-data
           path: |
@@ -66,7 +66,7 @@ jobs:
         run: platforms/macos/scripts/build.sh
       - name: Build reproducible development package
         run: make macos-package-development
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: macos-package
           path: dist/macos/development
@@ -101,7 +101,7 @@ jobs:
           make windows-verify
       - name: Build reproducible development package
         run: make windows-package-development
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows-package
           path: dist/windows/development
