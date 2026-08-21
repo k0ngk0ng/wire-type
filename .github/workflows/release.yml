@@ -1,0 +1,138 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to release (e.g. v0.1.0)
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generated-data:
+    name: Generate database and runtime dictionary
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@1.87.0
+      - uses: Swatinem/rust-cache@v2
+      - name: Generate reproducible data artifacts
+        run: make runtime-dictionary
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wiretype-generated-data
+          path: |
+            data/wiretype-v4.sqlite3
+            data/wiretype-v1.wtd
+          if-no-files-found: error
+          retention-days: 1
+
+  macos-package:
+    name: macOS development package
+    needs: generated-data
+    runs-on: macos-14
+    timeout-minutes: 45
+    env:
+      WIRETYPE_SIGN_IDENTITY: "-"
+      WIRETYPE_MACOS_ARCHS: "arm64 x86_64"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: wiretype-generated-data
+          path: data
+      - uses: dtolnay/rust-toolchain@1.87.0
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+      - name: Build reproducible development package
+        run: make macos-package-development
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-package
+          path: dist/macos/development
+          if-no-files-found: error
+
+  windows-package:
+    name: Windows development package
+    needs: generated-data
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: wiretype-generated-data
+          path: data
+      - uses: dtolnay/rust-toolchain@1.87.0
+        with:
+          components: llvm-tools-preview
+          targets: x86_64-pc-windows-msvc,aarch64-pc-windows-msvc
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-xwin@0.19.2
+      - name: Cross-build and verify both architectures
+        run: |
+          make windows-build
+          make windows-verify
+      - name: Build reproducible development package
+        run: make windows-package-development
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-package
+          path: dist/windows/development
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub Release
+    needs: [macos-package, windows-package]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: macos-package
+          path: release/macos
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-package
+          path: release/windows
+      - name: Stage release assets
+        run: |
+          set -euo pipefail
+          mkdir -p release/assets
+          find release/macos release/windows -type f \
+            \( -name '*.zip' -o -name 'SHA256SUMS.txt' \) \
+            -exec cp -v {} release/assets/ \;
+          ls -la release/assets/
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          name: ${{ inputs.tag || github.ref_name }}
+          draft: false
+          prerelease: ${{ contains(inputs.tag || github.ref_name, '-') }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            release/assets/*
