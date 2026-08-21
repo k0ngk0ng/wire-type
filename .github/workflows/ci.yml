@@ -49,8 +49,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@1.87.0
+      - uses: Swatinem/rust-cache@v2
       - name: Install test-only Python dependency
         run: python -m pip install --disable-pip-version-check XlsxWriter
+      - name: Warm Cargo offline cache for license audit
+        run: cargo fetch --locked
       - name: Run Python tests
         run: make test
       - name: Check fixed golden corpus
@@ -106,8 +110,8 @@ jobs:
         run: platforms/macos/scripts/build.sh
       - name: Verify both architectures and bundle integrity
         run: |
-          lipo -verify_arch arm64 x86_64 dist/macos/WireType.app/Contents/MacOS/WireType
-          lipo -verify_arch arm64 x86_64 dist/macos/WireType.app/Contents/Frameworks/libwiretype_ffi.dylib
+          lipo dist/macos/WireType.app/Contents/MacOS/WireType -verify_arch arm64 x86_64
+          lipo dist/macos/WireType.app/Contents/Frameworks/libwiretype_ffi.dylib -verify_arch arm64 x86_64
           codesign --verify --deep --strict --verbose=2 dist/macos/WireType.app
           plutil -lint dist/macos/WireType.app/Contents/Info.plist
       - name: Test immutable install, upgrade, and rollback without registering an input source
@@ -195,6 +199,8 @@ jobs:
       - uses: taiki-e/install-action@v2
         with:
           tool: cargo-xwin@0.19.2
+      - name: Install ripgrep (used by verify-cross.sh)
+        run: sudo apt-get update && sudo apt-get install -y ripgrep
       - name: Cross-build both Windows architectures
         run: platforms/windows/scripts/build-cross.sh
       - name: Verify PE architecture, exports, runtime linkage, and hashes

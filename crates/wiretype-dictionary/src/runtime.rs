@@ -1466,10 +1466,14 @@ mod tests {
     }
 
     fn temporary_path(label: &str) -> std::path::PathBuf {
+        let thread_name = std::thread::current()
+            .name()
+            .unwrap_or("test")
+            .replace(':', "_");
         std::env::temp_dir().join(format!(
             "wiretype-{label}-{}-{}.wtd",
             std::process::id(),
-            std::thread::current().name().unwrap_or("test")
+            thread_name,
         ))
     }
 }
