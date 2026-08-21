@@ -5,6 +5,10 @@ script_dir=${0:A:h}
 repo_dir=${script_dir:h:h:h}
 source_app=${repo_dir}/dist/macos/WireType.app
 transaction_root=$(mktemp -d ${TMPDIR:-/tmp}/wiretype-app-transaction.XXXXXX)
+source_version=$(plutil -extract CFBundleVersion raw -o - \
+  ${source_app}/Contents/Info.plist)
+[[ ${source_version} == <-> ]] || { echo "CFBundleVersion must be numeric" >&2; exit 1; }
+next_version=$(( source_version + 1 ))
 
 cleanup_transaction() {
   chmod -R u+w ${transaction_root} 2>/dev/null || true
@@ -15,7 +19,7 @@ trap cleanup_transaction EXIT
 mkdir -p ${transaction_root}/apps ${transaction_root}/home
 ditto ${source_app} ${transaction_root}/apps/WireType-v1.app
 ditto ${source_app} ${transaction_root}/apps/WireType-v2.app
-plutil -replace CFBundleVersion -string 4 \
+plutil -replace CFBundleVersion -string ${next_version} \
   ${transaction_root}/apps/WireType-v2.app/Contents/Info.plist
 codesign --force --sign - --timestamp=none \
   ${transaction_root}/apps/WireType-v2.app
@@ -39,7 +43,7 @@ failed_install_status=$?
 set -e
 active_after_failure=$(plutil -extract CFBundleVersion raw -o - \
   ${transaction_root}/home/Library/Input\ Methods/WireType.app/Contents/Info.plist)
-[[ ${failed_install_status} != 0 && ${active_after_failure} == 3 ]]
+[[ ${failed_install_status} != 0 && ${active_after_failure} == ${source_version} ]]
 
 HOME=${transaction_root}/home \
 WIRETYPE_SKIP_BUILD=1 \
@@ -60,8 +64,8 @@ manifest=${transaction_root}/home/Library/Application\ Support/WireType/app-inst
 current_id=$(plutil -extract currentId raw -o - ${manifest})
 previous_id=$(plutil -extract previousId raw -o - ${manifest})
 
-[[ ${active_before} == 4 ]]
-[[ ${active_after} == 3 ]]
+[[ ${active_before} == ${next_version} ]]
+[[ ${active_after} == ${source_version} ]]
 [[ -n ${current_id} && -n ${previous_id} ]]
 HOME=${transaction_root}/home \
 WIRETYPE_TRASH_DIR=${transaction_root}/trash \

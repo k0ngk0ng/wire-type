@@ -80,4 +80,4 @@
 - 不知道读音或部件时，能否靠 `u` 继续输入；
 - 重码是否集中在低频字，而不是常用字。
 
-人工读音、单字多音、简繁标记、`u` 专项、SQLite v4、新版 Excel、golden corpus、WTD、独立 Rust 编码校验、共享输入状态机、用户学习、设置、诊断和稳定 C ABI 已完成第一版。macOS universal app 已用有效 Apple Development 证书签名，并在临时 HOME 中通过安装、故意失败恢复、升级、回滚和默认保留个人数据的卸载事务测试；Windows TSF DLL、原生设置程序和 x64/ARM64 包已构建并通过静态检查，原生 Windows 事务工作流已经定义但尚未实际运行。技术编码规则 v1 已定稿，真人复测与许可证审查仍是产品发布门。双平台正式签名、公证、实体按键、应用矩阵和干净机器验收均通过后才能发布 1.0。完整状态见[当前实现状态](./implementation-status.md)，完整顺序见 [WireType 1.0 完整实施路线图](./wiretype-1.0-roadmap.md)。
+人工读音、单字多音、简繁标记、`u` 专项、SQLite v4、新版 Excel、golden corpus、WTD、独立 Rust 编码校验、共享输入状态机、用户学习、设置、诊断和稳定 C ABI 已完成第一版。macOS universal app 使用 ad-hoc 开发签名，已通过临时 HOME 安装事务与基础实体输入闭环；Windows TSF DLL、原生设置程序和 x64/ARM64 包已构建并通过静态检查，原生 Windows 事务工作流已经定义但尚未实际运行。技术编码规则 v1 已定稿，真人复测与许可证审查仍是产品发布门。双平台正式签名、公证、完整实体按键、应用矩阵和干净机器验收均通过后才能发布 1.0。完整状态见[当前实现状态](./implementation-status.md)，完整顺序见 [WireType 1.0 完整实施路线图](./wiretype-1.0-roadmap.md)。

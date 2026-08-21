@@ -17,7 +17,7 @@ final class WireTypeSettingsWindowController: NSWindowController,
     private let learningCheckbox = NSButton(checkboxWithTitle: "启用个人候选学习", target: nil, action: nil)
     private let extendedCheckbox = NSButton(checkboxWithTitle: "启用扩展低频词库", target: nil, action: nil)
     private let properNamesCheckbox = NSButton(checkboxWithTitle: "启用专名词库", target: nil, action: nil)
-    private let codeHintsCheckbox = NSButton(checkboxWithTitle: "候选中显示编码解释", target: nil, action: nil)
+    private let codeHintsCheckbox = NSButton(checkboxWithTitle: "候选中显示编码", target: nil, action: nil)
     private let boundaryKeyCheckbox = NSButton(checkboxWithTitle: "启用可选边界键 '（实验性）", target: nil, action: nil)
     private let generalStatus = NSTextField(labelWithString: "")
 
@@ -96,7 +96,7 @@ final class WireTypeSettingsWindowController: NSWindowController,
         scriptModePopup.addItems(withTitles: ["简体优先", "繁体优先", "简繁全部"])
         punctuationPopup.addItems(withTitles: ["中文标点", "英文标点"])
         pageKeysPopup.addItems(withTitles: ["Page Up / Page Down", "- / =", "[ / ]"])
-        toggleShortcutPopup.addItems(withTitles: ["Control + `", "关闭内部切换快捷键"])
+        toggleShortcutPopup.addItems(withTitles: ["轻按 Control", "轻按 Shift", "关闭内部切换快捷键"])
         candidateThemePopup.addItems(withTitles: ["跟随系统", "浅色", "深色"])
 
         let grid = NSGridView(views: [
@@ -240,7 +240,7 @@ final class WireTypeSettingsWindowController: NSWindowController,
 
             2. 候选已经出现就直接选，不需要把完整编码输入完。常见 2～4 字词通常只需音首，再补 0～2 个形码。
 
-            3. 需要继续消歧时，按汉字直观组成补部件拼音首字母；系统会在候选旁显示编码解释，不要求背字根表。
+            3. 音首输完后，形码可以只输入记得的部件音；只要顺序不变，中间字母可以跳过。候选旁只显示完整编码，不要求背字根表。
 
             4. 不知道某一位读音或形码时，可以在那一位输入 u。u 只匹配一个字符位置。
 

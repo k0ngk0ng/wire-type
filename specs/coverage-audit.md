@@ -75,7 +75,7 @@
 | 用户数据压力 | 10,000 用户词 + 2,000 并发学习通过 |
 | C ABI | 基本与扩展两个真实 C smoke 程序在 Rust 1.87、stable、nightly 下通过；CI 矩阵未运行 |
 | AddressSanitizer | 核心 16 / 16、用户数据 10 / 10 |
-| macOS | universal Apple Development app 与临时 HOME 事务测试通过；真实输入未测 |
+| macOS | universal ad-hoc 开发 app、临时 HOME 事务测试和基础真实输入通过；完整应用矩阵未测 |
 | Windows | x64/ARM64 已构建并静态验证；原生事务工作流已定义但未实际运行 |
 | 依赖许可证 | 68 个声明许可证自动审计通过；数据法律审查未完成 |
 | 真人评测准备 | 固定 30 字 + 30 词语料已由 SQLite 校验；真实参与者尚未执行 |
@@ -83,7 +83,7 @@
 
 开发包：
 
-- macOS：`dist/macos/development/WireType-0.1.0-1-development-universal.zip`，SHA-256 `b26c991804e0604bbfa241b6fc2c503bfbf9e1956f71bb57843924a3d46119ad`；
+- macOS：`dist/macos/development/WireType-0.1.0-5-development-universal.zip`，SHA-256 `d5bd4c4dd98b5b877bd26fd31955188e3e6f051ba785c9ea04a4d4a997ddaed5`；
 - Windows：`dist/windows/development/WireType-0.1.0-development-windows-x64-arm64.zip`，SHA-256 `520cf6cf44f815b94d09761e0e6c78882b7de3732037277d9958ad7c8010b5ae`。
 
 ## 5. 仍未覆盖的结果

@@ -279,7 +279,7 @@ impl AppState {
             ID_TOGGLE_SHORTCUT,
             20,
             248,
-            &["Control + `".into(), "关闭".into()],
+            &["轻按 Control".into(), "轻按 Shift".into(), "关闭".into()],
         )?;
         self.candidate_theme = labeled_combo(
             parent,
@@ -293,7 +293,7 @@ impl AppState {
         self.learning = checkbox(parent, ID_LEARNING, "启用个人候选学习", 20, 332)?;
         self.extended = checkbox(parent, ID_EXTENDED, "启用扩展低频词库", 20, 362)?;
         self.proper_names = checkbox(parent, ID_PROPER_NAMES, "启用专名词库", 20, 392)?;
-        self.code_hints = checkbox(parent, ID_CODE_HINTS, "候选中显示编码解释", 20, 422)?;
+        self.code_hints = checkbox(parent, ID_CODE_HINTS, "候选中显示编码", 20, 422)?;
         self.boundary_key = checkbox(
             parent,
             ID_BOUNDARY_KEY,
@@ -534,8 +534,9 @@ impl AppState {
         combo_select(
             self.toggle_shortcut,
             match self.settings.toggle_shortcut {
-                ToggleShortcut::ControlBackquote => 0,
-                ToggleShortcut::Disabled => 1,
+                ToggleShortcut::Control => 0,
+                ToggleShortcut::Shift => 1,
+                ToggleShortcut::Disabled => 2,
             },
         );
         combo_select(
@@ -572,7 +573,8 @@ impl AppState {
             _ => PageKeyBinding::Brackets,
         };
         self.settings.toggle_shortcut = match combo_index(self.toggle_shortcut)? {
-            0 => ToggleShortcut::ControlBackquote,
+            0 => ToggleShortcut::Control,
+            1 => ToggleShortcut::Shift,
             _ => ToggleShortcut::Disabled,
         };
         self.settings.candidate_theme = match combo_index(self.candidate_theme)? {
@@ -780,7 +782,7 @@ impl AppState {
         let split = phrase.initials_length.min(phrase.code.len());
         let (initials, suffix) = phrase.code.split_at(split);
         let explanation = format!(
-            "词语：{}\n完整编码：{}\n音首段：{}（{} 位）\n形码/后备段：{}\n字形分类：{}\n规则版本：v{}\n\n用户词编码由你显式保存；系统词候选会在候选窗口中显示词典提供的编码解释。",
+            "词语：{}\n完整编码：{}\n音首段：{}（{} 位）\n形码/后备段：{}\n字形分类：{}\n规则版本：v{}\n\n用户词编码由你显式保存；系统词候选窗口只显示文字和完整编码。",
             phrase.text,
             phrase.code,
             initials,
@@ -1278,7 +1280,7 @@ fn confirm(owner: HWND, title: &str, message: &str) -> bool {
 }
 
 fn show_tutorial(owner: HWND) {
-    let tutorial = "1. 先输入每个字的拼音首字母：银行 yh、重庆 cq、音乐 yy。\n\n2. 候选出现即可选择，不必输入完整码；常用 2～4 字词通常再补 0～2 个形码。\n\n3. 形码来自直观部件的拼音首字母，不背字根表。\n\n4. 不知道某一位时输入 u；u 只匹配一个字符位置。\n\n5. 数字键选候选，方向键移动，Space 上屏，Escape 取消。\n\n隐私：设置、词典和学习记录默认都保存在本机。";
+    let tutorial = "1. 先输入每个字的拼音首字母：银行 yh、重庆 cq、音乐 yy。\n\n2. 候选出现即可选择，不必输入完整码；常用 2～4 字词通常再补 0～2 个形码。\n\n3. 音首输完后，形码可以只输入记得的部件音；只要顺序不变，中间字母可以跳过。候选只显示文字和完整编码。\n\n4. 不知道某一位时输入 u；u 只匹配一个字符位置。\n\n5. 数字键选候选，方向键移动，Space 上屏，Escape 取消。\n\n隐私：设置、词典和学习记录默认都保存在本机。";
     message_box(
         Some(owner),
         "WireType 三分钟教程",

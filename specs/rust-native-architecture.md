@@ -241,15 +241,15 @@ Windows TSF 代码和双架构产物已经建立，但仍是项目最高的未�
 - 用 100,000 次确定性事件回放测试状态不变量；
 - 定义稳定的 C ABI。
 
-### M2：macOS MVP（代码、universal 开发签名和安装事务已完成；真实输入未验证）
+### M2：macOS MVP（代码、universal 开发签名、安装事务和基础真实输入已完成）
 
 - InputMethodKit 外壳；
 - 预编辑、候选、选词和上屏；
 - 中英文切换；
 - 原生设置、教程和用户词管理；
-- universal 本地构建与 Apple Development 严格验签；
+- universal 本地构建与 ad-hoc 严格验签；
 - 不注册输入源的临时 HOME 安装、故意失败恢复、升级、显式回滚和卸载事务；
-- 实体键盘、应用矩阵、Developer ID 和公证仍待完成。
+- build 5 新功能实体复验、应用矩阵、Developer ID 和公证仍待完成。
 
 ### M3：Windows MVP（代码与交叉构建已完成，Windows 实机未开始）
 

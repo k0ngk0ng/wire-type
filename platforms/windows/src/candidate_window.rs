@@ -94,12 +94,7 @@ impl CandidateWindow {
         let mut longest = 0usize;
         for (index, candidate) in update.candidates.iter().enumerate() {
             let label = if show_code_hints {
-                format!(
-                    "{}. {}    {}",
-                    index + 1,
-                    candidate.text,
-                    candidate.annotation
-                )
+                format!("{}. {}    {}", index + 1, candidate.text, candidate.code)
             } else {
                 format!("{}. {}", index + 1, candidate.text)
             };

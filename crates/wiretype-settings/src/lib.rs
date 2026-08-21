@@ -21,7 +21,9 @@ pub enum PageKeyBinding {
 #[serde(rename_all = "kebab-case")]
 pub enum ToggleShortcut {
     #[default]
-    ControlBackquote,
+    #[serde(alias = "control-backquote")]
+    Control,
+    Shift,
     Disabled,
 }
 
@@ -53,7 +55,7 @@ impl Default for ProductSettings {
             schema_version: SETTINGS_SCHEMA_VERSION,
             engine: EngineSettings::default(),
             page_keys: PageKeyBinding::PageUpPageDown,
-            toggle_shortcut: ToggleShortcut::ControlBackquote,
+            toggle_shortcut: ToggleShortcut::Control,
             candidate_theme: CandidateTheme::System,
             show_code_hints: true,
             boundary_key_enabled: false,
@@ -278,6 +280,22 @@ mod tests {
         assert_eq!(loaded.engine.page_size, 10);
         assert_eq!(loaded.engine.maximum_candidates, 10);
         cleanup(&path);
+    }
+
+    #[test]
+    fn legacy_control_backquote_setting_migrates_to_control_tap() {
+        let settings: ProductSettings =
+            serde_json::from_str(r#"{"schemaVersion":1,"toggleShortcut":"control-backquote"}"#)
+                .unwrap();
+        assert_eq!(settings.toggle_shortcut, ToggleShortcut::Control);
+        assert_eq!(
+            serde_json::to_value(settings).unwrap()["toggleShortcut"],
+            "control"
+        );
+        assert_eq!(
+            ProductSettings::default().toggle_shortcut,
+            ToggleShortcut::Control
+        );
     }
 
     fn temporary_path(label: &str) -> PathBuf {

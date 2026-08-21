@@ -13,7 +13,9 @@ use rusqlite::{Connection, OpenFlags};
 use serde::Serialize;
 use wiretype_core::{QueryCandidate, QueryOptions, QueryResult};
 #[cfg(feature = "research-sqlite")]
-use wiretype_core::{RankKey, adjusted_frequency, query_match_cost, segment_rank, tier_rank};
+use wiretype_core::{
+    QueryMatch, RankKey, adjusted_frequency, query_match, query_match_cost, segment_rank, tier_rank,
+};
 
 #[cfg_attr(not(feature = "research-sqlite"), allow(dead_code))]
 mod runtime;
@@ -50,6 +52,7 @@ const PRECOMPUTED_ALL_WILDCARD_LENGTH: usize = 4;
 #[derive(Clone, Debug)]
 struct IndexedMatch {
     candidate_index: usize,
+    skip_cost: usize,
     wildcard_cost: u32,
     remaining_code_length: usize,
     segment_rank: u8,
@@ -246,6 +249,17 @@ impl Dictionary {
                     }
                 }
             }
+            if candidate.initials_length >= 2
+                && candidate.code.len() > candidate.initials_length + 1
+            {
+                let mut relaxed = candidate.code.as_bytes()[..candidate.initials_length].to_vec();
+                relaxed.push(candidate.code.as_bytes()[candidate.initials_length + 1]);
+                let relaxed =
+                    String::from_utf8(relaxed).expect("WireType codes are validated ASCII");
+                for option_index in 0..options.len() {
+                    queries.insert((relaxed.clone(), option_index));
+                }
+            }
         }
 
         for text in &sampled_texts {
@@ -329,7 +343,10 @@ impl Dictionary {
                     for candidate_index in self.prefix_range(prefix) {
                         self.retain_candidate(
                             candidate_index,
-                            wildcard_cost,
+                            QueryMatch {
+                                skip_cost: 0,
+                                wildcard_cost,
+                            },
                             query_length,
                             options,
                             &mut ordered,
@@ -342,7 +359,10 @@ impl Dictionary {
                     if query_match_cost(&normalized, &candidate.code) == Some(wildcard_cost) {
                         self.retain_candidate(
                             candidate_index,
-                            wildcard_cost,
+                            QueryMatch {
+                                skip_cost: 0,
+                                wildcard_cost,
+                            },
                             query_length,
                             options,
                             &mut ordered,
@@ -357,10 +377,20 @@ impl Dictionary {
             }
         }
 
+        if ordered.len() < options.limit && normalized.bytes().any(|character| character != b'u') {
+            self.retain_relaxed_candidates(
+                &normalized,
+                options,
+                &mut ordered,
+                &mut retained_by_text,
+            );
+        }
+
         ordered
             .into_values()
             .map(|matched| QueryResult {
                 candidate: self.candidates[matched.candidate_index].clone(),
+                skip_cost: matched.skip_cost,
                 wildcard_cost: matched.wildcard_cost,
                 remaining_code_length: matched.remaining_code_length,
                 segment_rank: matched.segment_rank,
@@ -372,7 +402,7 @@ impl Dictionary {
     fn retain_candidate<'a>(
         &'a self,
         candidate_index: usize,
-        wildcard_cost: u32,
+        query_match: QueryMatch,
         query_length: usize,
         options: QueryOptions,
         ordered: &mut BTreeMap<RankKey, IndexedMatch>,
@@ -390,10 +420,11 @@ impl Dictionary {
         }
         let segment_rank = segment_rank(query_length, candidate.initials_length);
         let remaining_code_length = candidate.code.len().saturating_sub(query_length);
-        let rank_key = candidate_rank_key(candidate, query_length, wildcard_cost);
+        let rank_key = candidate_rank_key(candidate, query_length, query_match);
         let current = IndexedMatch {
             candidate_index,
-            wildcard_cost,
+            skip_cost: query_match.skip_cost,
+            wildcard_cost: query_match.wildcard_cost,
             remaining_code_length,
             segment_rank,
             rank_key,
@@ -422,6 +453,77 @@ impl Dictionary {
         ordered.insert(current.rank_key.clone(), current);
     }
 
+    fn retain_relaxed_candidates<'a>(
+        &'a self,
+        query: &str,
+        options: QueryOptions,
+        ordered: &mut BTreeMap<RankKey, IndexedMatch>,
+        retained_by_text: &mut HashMap<&'a str, RankKey>,
+    ) {
+        for initials_length in 2..query.len() {
+            if options
+                .required_initials_length
+                .is_some_and(|required| required != initials_length)
+            {
+                continue;
+            }
+            let initials_query = &query[..initials_length];
+            let wildcard_count = initials_query
+                .bytes()
+                .filter(|character| *character == b'u')
+                .count();
+            if wildcard_count <= 2 {
+                let groups = Self::expanded_prefix_groups(initials_query, wildcard_count);
+                for prefix in groups.iter().flatten() {
+                    for candidate_index in self.prefix_range(prefix) {
+                        let candidate = &self.candidates[candidate_index];
+                        if candidate.initials_length != initials_length {
+                            continue;
+                        }
+                        let Some(query_match) =
+                            query_match(query, &candidate.code, candidate.initials_length)
+                        else {
+                            continue;
+                        };
+                        if query_match.skip_cost == 0 {
+                            continue;
+                        }
+                        self.retain_candidate(
+                            candidate_index,
+                            query_match,
+                            query.len(),
+                            options,
+                            ordered,
+                            retained_by_text,
+                        );
+                    }
+                }
+            } else {
+                for (candidate_index, candidate) in self.candidates.iter().enumerate() {
+                    if candidate.initials_length != initials_length {
+                        continue;
+                    }
+                    let Some(query_match) =
+                        query_match(query, &candidate.code, candidate.initials_length)
+                    else {
+                        continue;
+                    };
+                    if query_match.skip_cost == 0 {
+                        continue;
+                    }
+                    self.retain_candidate(
+                        candidate_index,
+                        query_match,
+                        query.len(),
+                        options,
+                        ordered,
+                        retained_by_text,
+                    );
+                }
+            }
+        }
+    }
+
     fn build_all_wildcard_rankings(
         candidates: &[QueryCandidate],
         maximum_length: usize,
@@ -435,7 +537,14 @@ impl Dictionary {
                 .filter_map(|(index, candidate)| {
                     query_match_cost(&query, &candidate.code).map(|wildcard_cost| {
                         (
-                            candidate_rank_key(candidate, query_length, wildcard_cost),
+                            candidate_rank_key(
+                                candidate,
+                                query_length,
+                                QueryMatch {
+                                    skip_cost: 0,
+                                    wildcard_cost,
+                                },
+                            ),
                             index,
                         )
                     })
@@ -465,6 +574,7 @@ impl Dictionary {
             }
             output.push(QueryResult {
                 candidate: candidate.clone(),
+                skip_cost: 0,
                 wildcard_cost: query_match_cost(&query, &candidate.code)
                     .expect("precomputed all-wildcard entries must match"),
                 remaining_code_length: candidate.code.len().saturating_sub(query_length),
@@ -522,11 +632,12 @@ impl Dictionary {
 fn candidate_rank_key(
     candidate: &QueryCandidate,
     query_length: usize,
-    wildcard_cost: u32,
+    query_match: QueryMatch,
 ) -> RankKey {
     let segment_rank = segment_rank(query_length, candidate.initials_length);
     RankKey {
-        wildcard_cost,
+        skip_cost: query_match.skip_cost,
+        wildcard_cost: query_match.wildcard_cost,
         match_cost: candidate.match_cost,
         tier_rank: tier_rank(&candidate.tier),
         negative_adjusted_frequency: -adjusted_frequency(candidate.frequency, segment_rank),
@@ -619,6 +730,49 @@ mod tests {
         assert_eq!(results[0].candidate.text, "月");
         assert_eq!(results[0].wildcard_cost, 0);
         assert_eq!(results[1].wildcard_cost, 1);
+    }
+
+    #[test]
+    fn relaxed_phrase_shape_matching_preserves_exact_prefix_priority() {
+        let mut exact = candidate(0, "外套款", "wtka", 1);
+        exact.initials_length = 2;
+        exact.kind = "phrase".to_owned();
+        exact.tier = "core".to_owned();
+        let mut problem = candidate(1, "问题", "wtmskyrp", 100_000);
+        problem.initials_length = 2;
+        problem.kind = "phrase".to_owned();
+        problem.tier = "core".to_owned();
+        let mut candidates = vec![exact, problem];
+        candidates.sort_by(|left, right| left.code.cmp(&right.code));
+        let dictionary = Dictionary {
+            candidates,
+            schema_version: 4,
+            all_wildcard_rankings: Vec::new(),
+        };
+
+        let results = dictionary.query(
+            "wtk",
+            QueryOptions {
+                script_mode: ScriptMode::All,
+                ..QueryOptions::default()
+            },
+        );
+        assert_eq!(results[0].candidate.text, "外套款");
+        let problem = results
+            .iter()
+            .find(|result| result.candidate.text == "问题")
+            .unwrap();
+        assert_eq!(problem.skip_cost, 2);
+
+        let results = dictionary.query(
+            "wtrp",
+            QueryOptions {
+                script_mode: ScriptMode::All,
+                ..QueryOptions::default()
+            },
+        );
+        assert_eq!(results[0].candidate.text, "问题");
+        assert_eq!(results[0].skip_cost, 4);
     }
 
     #[test]

@@ -4,7 +4,7 @@
 
 ## 结论
 
-WireType 已经从研究原型推进到“双平台原生代码、开发包和可重复安装事务均已建立”的阶段，但 **1.0 仍未完成**。macOS 还需要用户解锁后用真实输入源和实体键盘完成应用矩阵；Windows 还需要真实 x64/ARM64 机器或 VM 完成 PowerShell、COM/TSF、设置和输入闭环。Developer ID、公证、Windows 正式签名、真人复测和数据法律审查也仍是发布门。
+WireType 已经从研究原型推进到“双平台原生代码、开发包和可重复安装事务均已建立”的阶段，但 **1.0 仍未完成**。macOS 已在当前用户的 TextEdit 中完成真实输入源、实体键盘、预编辑、候选和中文上屏闭环，仍需完成其余应用矩阵；Windows 还需要真实 x64/ARM64 机器或 VM 完成 PowerShell、COM/TSF、设置和输入闭环。Developer ID、公证、Windows 正式签名、真人复测和数据法律审查也仍是发布门。
 
 当前产品方向保持不变：不基于 Rime，从零实现 Rust 共享核心，只支持 macOS 和 Windows。
 
@@ -33,6 +33,7 @@ WireType 已经从研究原型推进到“双平台原生代码、开发包和�
 ### 输入核心、用户数据和诊断
 
 - `EngineSession` 支持输入、编辑、翻页、数字选择、Space/Enter/Escape、焦点、中英文模式和中文标点；
+- 词组完整音首后的形码支持保序跳跃匹配；完整前缀优先，SQLite、WTD 与用户词保持一致；
 - 可选边界键已经生效：启用后 `yh'r` 实际查询 `yhr`，并把候选音首长度锁定为 2；边界符不会写入学习键或 Enter 原码；
 - 上下文排序已实现：最多 32 个字符的短前文、4 个连续汉字后缀、词典组合词证据；用户学习和精确匹配始终优先，FocusOut 清空且不持久化正文；
 - 用户数据库 schema v2 支持 v1 迁移前备份、选择学习、时间衰减、用户词、压制/恢复、JSON 导入导出、仅清空学习和清空全部；
@@ -44,14 +45,15 @@ WireType 已经从研究原型推进到“双平台原生代码、开发包和�
 
 ### macOS
 
-- 原生 Swift + InputMethodKit 外壳、marked text、commit、`IMKCandidates`、菜单、焦点热重载和内部中英文切换已实现；新 composition 前会在客户端允许时读取短前文；
+- 原生 Swift + InputMethodKit 外壳、marked text、commit、`IMKCandidates`、菜单、焦点热重载和内部中英文切换已实现；默认轻按 Control，可改轻按 Shift 或关闭，组合键不误触发；新 composition 前会在客户端允许时读取短前文；
+- 候选只渲染文字与正式编码，不再显示英文 annotation；
 - 原生 AppKit 设置窗口包含常规设置、用户词典、规则迁移、词典更新/回滚、诊断导出和三分钟教程；
 - `dist/macos/WireType.app` 的主程序和 Rust dylib 均为 `x86_64 arm64` universal；
-- app 使用有效 Apple Development 证书签名，TeamIdentifier 为 `Y32Z82T6F3`，严格验签通过；包内 WTD 与主产物一致；
+- 当前开发 app 使用 ad-hoc 签名并通过严格验签；正式发布仍需 Developer ID、公证与 staple；包内 WTD 与主产物一致；
 - 临时 HOME、禁止平台注册的事务测试已覆盖首次安装、故意注册失败后的旧版恢复、升级、显式 rollback 和默认保留个人数据的卸载；
 - `package-development.sh` 会固定时间与文件顺序、拒绝 AppleDouble 元数据、解包后重新严格验签；连续两次打包一致；
-- 开发包 `dist/macos/development/WireType-0.1.0-1-development-universal.zip` 的 SHA-256 为 `b26c991804e0604bbfa241b6fc2c503bfbf9e1956f71bb57843924a3d46119ad`；
-- 本轮没有操作用户桌面，也没有确认系统当前真实存在或选中了 WireType 输入源。
+- 开发包 `dist/macos/development/WireType-0.1.0-5-development-universal.zip` 的 SHA-256 为 `d5bd4c4dd98b5b877bd26fd31955188e3e6f051ba785c9ea04a4d4a997ddaed5`；
+- build 5 已安装并选中，输入源 ID 为 `com.k0ngk0ng.inputmethod.WireType.Hans`；build 4 作为不可变回滚版本保留。
 
 ### Windows
 
@@ -65,9 +67,9 @@ WireType 已经从研究原型推进到“双平台原生代码、开发包和�
 
 ## 当前自动验证
 
-- Python：35 / 35；Rust workspace：48 / 48；
+- Python：35 / 35；Rust workspace：54 / 54；
 - Python golden、Rust SQLite golden、Rust WTD golden、SQLite 完整性/外键和全量 Rust 编码重算通过；
-- SQLite/WTD：346,310 条候选、4,981 次文本反查、125,676 次查询全部一致；
+- SQLite/WTD：346,310 条候选、500 次文本反查、17,388 次包含宽松形码样本的查询全部一致；另有 5,000 次合成随机查询 parity 测试；
 - 固定真人评测基线已选定 30 个结构字和 30 个二至四字词，并由 SQLite 自动校验；这只完成语料准备，不等于真人评测通过；
 - 高频 3,500 字工程审查清单已生成并锁定：240 个 P0、1,755 个 P1、759 个 P2、746 个 P3；全部真人状态仍为 pending；
 - 100,000 次平台无关事件回放两次结果一致，状态不变量通过；
@@ -75,7 +77,7 @@ WireType 已经从研究原型推进到“双平台原生代码、开发包和�
 - 两个真实 C ABI smoke 程序通过，覆盖基本输入以及词典安装、系统码推荐和安全 rollback；Rust 1.87、当前 stable 和当前 nightly 三套本机编译器均已通过；
 - `cargo fmt`、workspace 严格 Clippy、Windows x64 严格 Clippy 和 Windows ARM64 check 通过；
 - AddressSanitizer 本地通过核心 16 / 16、用户数据 10 / 10；
-- macOS universal 架构、Info.plist、rpath、严格 codesign 和安装事务测试通过；
+- macOS 单修饰键状态测试、universal 架构、Info.plist、rpath、严格 codesign 和安装事务测试通过；
 - Windows 双架构交叉构建、PE 静态校验、包内哈希和开发 ZIP 完整性通过；
 - 68 个 Cargo/构建依赖的声明许可证自动审计通过；
 - CI、定时 fuzz、Miri、ASan/TSan 和多 Rust 编译器 ABI 工作流已定义，YAML 可解析，但尚未在 GitHub Actions 实际跑通；本机三编译器 ABI smoke 通过不能替代该 CI 结果；
@@ -83,10 +85,9 @@ WireType 已经从研究原型推进到“双平台原生代码、开发包和�
 
 ## 仍未完成，不能被自动检查替代
 
-### macOS 解锁后
+### macOS 实机继续验收
 
-- 在系统设置中确认 WireType 输入源真实存在，再从菜单栏明确选择并读取真实当前源；
-- 在 TextEdit 用实体键盘验证预编辑、候选、Down、Space、中文逗号和边界键；
+- 基础预编辑、候选和上屏已经用实体键盘确认；build 5 仍需人工确认 `wtk` / `wtrp` 召回“问题”、单 Control、单 Shift、组合键不误触发以及候选只显示文字与编码；
 - 验证设置、教程、用户词、规则迁移、诊断、学习持久化和损坏降级；
 - 完成 Safari/Chrome、VS Code、Terminal、办公软件、密码框/Secure Input、多显示器和休眠恢复矩阵；
 - 使用 Developer ID Application 完成 hardened runtime、公证、staple 和干净用户发布包验收。

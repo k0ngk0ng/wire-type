@@ -67,7 +67,7 @@ WireType 1.0 完成时必须具备：
 - [x] 稳定 C ABI 与真实 C 动态链接 smoke test；
 - [x] 双平台设置、教程、用户词管理、交互迁移、诊断与安装/回滚代码；
 - [x] Windows x64/ARM64 TSF、设置程序和安装包交叉构建及静态校验；
-- [x] macOS universal InputMethodKit MVP 构建、Apple Development 验签，以及无平台注册的安装/失败恢复/升级/回滚/卸载事务测试。
+- [x] macOS universal InputMethodKit MVP 构建、ad-hoc 严格验签，以及无平台注册的安装/失败恢复/升级/回滚/卸载事务测试。
 
 ### 当前仍未完成
 
@@ -539,7 +539,7 @@ validate 词典
 - [x] 设置 marked text；
 - [x] 根据 Rust `commit_text` 提交文本；真实应用验证仍待完成；
 - [x] 实现焦点进入/离开和 `commitComposition`；应用切换兼容仍待 G4 验证；
-- [x] 处理 Control + 反引号中英文切换快捷键。
+- [x] 处理可配置的单 Control / 单 Shift 中英文切换；默认 Control，组合键不误触发。
 
 ### G3. 候选窗口
 
@@ -547,7 +547,7 @@ validate 词典
 - [x] 当前不实现自有 `NSPanel`，只有兼容测试证明 `IMKCandidates` 不足时才启用该分支；
 - [x] 核心和 InputMethodKit 接口已支持高亮、翻页、数字选择和系统定位；真实跟随光标验证仍待完成；
 - [ ] 支持 Retina、多显示器、深色模式和辅助功能；
-- [x] 候选可选显示编码与解释；真实视觉和辅助功能效果仍待 G4。
+- [x] 候选可选显示正式编码，并移除英文解释；真实视觉和辅助功能效果仍待 G4。
 
 ### G4. macOS 兼容测试
 
@@ -746,8 +746,8 @@ macOS 和 Windows 设置 UI 代码均已完成；平台真实交互仍分别属�
 3. [x] 完成随机查询、10 万事件、大用户库和并发学习压力测试；
 4. [x] 完成 WTD mmap、规则版本、后台安装、损坏回退和显式回滚；
 5. [x] 完成双平台同义设置、教程、用户词管理和边界键代码；
-6. [x] 构建有效 Apple Development 签名的 macOS universal 包，并完成不注册输入源的安装事务验证；
-7. [ ] 用户解锁后，在 TextEdit 用实体键盘完成真实当前源、预编辑、候选、选择、上屏、标点和边界键闭环；
+6. [x] 构建 ad-hoc 签名的 macOS universal 开发包，并完成不注册输入源的安装事务验证；
+7. [x] 在 TextEdit 用实体键盘完成真实当前源、预编辑、候选、选择和中文上屏基础闭环；build 5 新功能仍需复验；
 8. [ ] 完成 macOS 应用矩阵、Developer ID、公证，以及真实干净用户添加输入源/升级/回滚/卸载；
 9. [ ] 在 Windows x64 VM/真机执行 PowerShell、COM/TSF、Notepad、设置和学习持久化闭环；
 10. [ ] 完成 Windows 应用矩阵、ARM64 实机、代码签名和干净机升级/回滚/卸载；

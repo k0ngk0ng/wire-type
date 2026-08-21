@@ -11,7 +11,7 @@ use rusqlite::{Connection, ErrorCode, MAIN_DB, params};
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 use wiretype_core::{
-    CandidateSource, QueryCandidate, QueryOptions, QueryResult, query_match_cost, segment_rank,
+    CandidateSource, QueryCandidate, QueryOptions, QueryResult, query_match, segment_rank,
     tier_rank,
 };
 
@@ -531,7 +531,9 @@ impl<S: CandidateSource> CandidateSource for LearningSource<S> {
                 if !candidate_allowed(&candidate, options) {
                     continue;
                 }
-                let Some(wildcard_cost) = query_match_cost(query, &candidate.code) else {
+                let Some(query_match) =
+                    query_match(query, &candidate.code, candidate.initials_length)
+                else {
                     continue;
                 };
                 let query_length = query.len();
@@ -541,7 +543,8 @@ impl<S: CandidateSource> CandidateSource for LearningSource<S> {
                         remaining_code_length: candidate.code.len().saturating_sub(query_length),
                         segment_rank: segment_rank(query_length, candidate.initials_length),
                         candidate,
-                        wildcard_cost,
+                        skip_cost: query_match.skip_cost,
+                        wildcard_cost: query_match.wildcard_cost,
                         personalization_score: snapshot.scores.get(text).copied().unwrap_or(0),
                     },
                 });
@@ -556,7 +559,7 @@ impl<S: CandidateSource> CandidateSource for LearningSource<S> {
             {
                 continue;
             }
-            let Some(wildcard_cost) = query_match_cost(query, &phrase.code) else {
+            let Some(query_match) = query_match(query, &phrase.code, phrase.initials_length) else {
                 continue;
             };
             let stable_id = stable_user_id(&phrase.text, &phrase.code);
@@ -585,7 +588,8 @@ impl<S: CandidateSource> CandidateSource for LearningSource<S> {
                     remaining_code_length: candidate.code.len().saturating_sub(query.len()),
                     segment_rank: segment_rank(query.len(), candidate.initials_length),
                     candidate,
-                    wildcard_cost,
+                    skip_cost: query_match.skip_cost,
+                    wildcard_cost: query_match.wildcard_cost,
                     personalization_score,
                 },
             });
@@ -645,6 +649,7 @@ fn personalized_cmp(left: &PersonalizedResult, right: &PersonalizedResult) -> st
     let left_candidate = &left.result.candidate;
     let right_candidate = &right.result.candidate;
     (
+        left.result.skip_cost,
         left.result.wildcard_cost,
         left_candidate.match_cost,
         tier_rank(&left_candidate.tier),
@@ -655,6 +660,7 @@ fn personalized_cmp(left: &PersonalizedResult, right: &PersonalizedResult) -> st
         &left_candidate.code,
     )
         .cmp(&(
+            right.result.skip_cost,
             right.result.wildcard_cost,
             right_candidate.match_cost,
             tier_rank(&right_candidate.tier),
@@ -1049,6 +1055,7 @@ mod tests {
             .take(options.limit)
             .enumerate()
             .map(|(stable_id, (text, code, frequency))| QueryResult {
+                skip_cost: 0,
                 wildcard_cost: 0,
                 remaining_code_length: 1,
                 segment_rank: segment_rank(query.len(), query.len()),
@@ -1169,6 +1176,20 @@ mod tests {
             serde_json::from_str(&data.export_json().unwrap()).unwrap();
         assert!(after_clear.selections.is_empty());
         assert_eq!(after_clear.phrases.len(), 3);
+    }
+
+    #[test]
+    fn user_phrases_use_relaxed_shape_matching() {
+        let data = UserData::disabled();
+        data.upsert_phrase(UserPhrase::new("问题", "wtmskyrp", 2))
+            .unwrap();
+        let source = LearningSource::new(MockSource, data);
+        let results = source.query("wtk", QueryOptions::default());
+        let problem = results
+            .iter()
+            .find(|result| result.candidate.text == "问题")
+            .unwrap();
+        assert_eq!(problem.skip_cost, 2);
     }
 
     #[test]

@@ -18,8 +18,29 @@ enum WireTypePageKeyBinding: String, Codable, CaseIterable {
 }
 
 enum WireTypeToggleShortcut: String, Codable, CaseIterable {
-    case controlBackquote = "control-backquote"
+    case control
+    case shift
     case disabled
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let value = try container.decode(String.self)
+        switch value {
+        case "control", "control-backquote": self = .control
+        case "shift": self = .shift
+        case "disabled": self = .disabled
+        default:
+            throw DecodingError.dataCorruptedError(
+                in: container,
+                debugDescription: "Unknown WireType toggle shortcut: \(value)"
+            )
+        }
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(rawValue)
+    }
 }
 
 enum WireTypeCandidateTheme: String, Codable, CaseIterable {
@@ -72,7 +93,7 @@ struct WireTypeProductSettings: Codable, Equatable {
         schemaVersion: 1,
         engine: .defaults,
         pageKeys: .pageUpPageDown,
-        toggleShortcut: .controlBackquote,
+        toggleShortcut: .control,
         candidateTheme: .system,
         showCodeHints: true,
         boundaryKeyEnabled: false,

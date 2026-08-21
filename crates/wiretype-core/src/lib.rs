@@ -71,6 +71,10 @@ impl Default for QueryOptions {
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 pub struct QueryResult {
     pub candidate: QueryCandidate,
+    /// Number of code letters skipped by relaxed phrase-shape matching.
+    /// Exact code prefixes always have a zero skip cost.
+    #[serde(default)]
+    pub skip_cost: usize,
     pub wildcard_cost: u32,
     pub remaining_code_length: usize,
     pub segment_rank: u8,
@@ -82,6 +86,7 @@ pub struct QueryResult {
 
 #[derive(Clone, Debug, Eq, Ord, PartialEq, PartialOrd)]
 pub struct RankKey {
+    pub skip_cost: usize,
     pub wildcard_cost: u32,
     pub match_cost: u32,
     pub tier_rank: u8,
@@ -89,6 +94,12 @@ pub struct RankKey {
     pub segment_rank: u8,
     pub remaining_code_length: usize,
     pub stable_id: usize,
+}
+
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub struct QueryMatch {
+    pub skip_cost: usize,
+    pub wildcard_cost: u32,
 }
 
 pub fn tier_rank(tier: &str) -> u8 {
@@ -137,6 +148,50 @@ pub fn query_match_cost(query: &str, code: &str) -> Option<u32> {
     Some(wildcard_cost)
 }
 
+/// Matches a query against a candidate code.
+///
+/// Exact prefixes retain their existing behavior. For multi-character phrases,
+/// once the complete sound-initial segment has been entered, subsequent query
+/// letters may skip shape-code letters while preserving their order.
+pub fn query_match(query: &str, code: &str, initials_length: usize) -> Option<QueryMatch> {
+    if let Some(wildcard_cost) = query_match_cost(query, code) {
+        return Some(QueryMatch {
+            skip_cost: 0,
+            wildcard_cost,
+        });
+    }
+    if query.len() > code.len()
+        || !query.is_ascii()
+        || !code.is_ascii()
+        || initials_length < 2
+        || query.len() <= initials_length
+        || initials_length > code.len()
+    {
+        return None;
+    }
+
+    let mut wildcard_cost = query_match_cost(&query[..initials_length], &code[..initials_length])?;
+    let mut code_suffix = code[initials_length..].bytes();
+    let mut skip_cost = 0;
+    for expected in query[initials_length..].bytes() {
+        loop {
+            let actual = code_suffix.next()?;
+            if expected == actual {
+                break;
+            }
+            if expected == b'u' {
+                wildcard_cost += 1;
+                break;
+            }
+            skip_cost += 1;
+        }
+    }
+    Some(QueryMatch {
+        skip_cost,
+        wildcard_cost,
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -151,5 +206,37 @@ mod tests {
     fn u_matches_one_position_only() {
         assert_eq!(query_match_cost("ury", "mry"), Some(1));
         assert_eq!(query_match_cost("uy", "mry"), None);
+    }
+
+    #[test]
+    fn phrase_shape_suffix_can_skip_letters_in_order() {
+        assert_eq!(
+            query_match("wtm", "wtmskyrp", 2),
+            Some(QueryMatch {
+                skip_cost: 0,
+                wildcard_cost: 0,
+            })
+        );
+        assert_eq!(
+            query_match("wtk", "wtmskyrp", 2),
+            Some(QueryMatch {
+                skip_cost: 2,
+                wildcard_cost: 0,
+            })
+        );
+        assert_eq!(
+            query_match("wtrp", "wtmskyrp", 2),
+            Some(QueryMatch {
+                skip_cost: 4,
+                wildcard_cost: 0,
+            })
+        );
+        assert_eq!(query_match("wtpk", "wtmskyrp", 2), None);
+    }
+
+    #[test]
+    fn relaxed_matching_requires_a_complete_multi_character_initials_segment() {
+        assert_eq!(query_match("wk", "wtmskyrp", 2), None);
+        assert_eq!(query_match("mk", "msk", 1), None);
     }
 }

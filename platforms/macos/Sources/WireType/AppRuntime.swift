@@ -15,52 +15,22 @@ final class AppRuntime: NSObject {
     private(set) var startupError: Error?
     private lazy var settingsWindowController = WireTypeSettingsWindowController(runtime: self)
     private var tutorialPresentedThisLaunch = false
+    private var engineInitializationStarted = false
 
     private override init() {
         super.init()
     }
 
     func start() {
-        guard engine == nil, startupError == nil else { return }
-        NSLog("WireType runtime starting")
-        do {
-            guard let dictionaryURL = Bundle.main.url(
-                forResource: "wiretype-v1",
-                withExtension: "wtd"
-            ) else {
-                throw WireTypeBridgeError.message("Bundled runtime dictionary is missing")
-            }
-            let applicationSupport = try FileManager.default.url(
-                for: .applicationSupportDirectory,
-                in: .userDomainMask,
-                appropriateFor: nil,
-                create: true
-            )
-            let directory = applicationSupport.appendingPathComponent("WireType", isDirectory: true)
-            try FileManager.default.createDirectory(
-                at: directory,
-                withIntermediateDirectories: true
-            )
-            let settingsURL = directory.appendingPathComponent("settings.json")
-            let userDataURL = directory.appendingPathComponent("user.sqlite3")
-            let dictionaryStoreURL = directory.appendingPathComponent(
-                "dictionaries",
-                isDirectory: true
-            )
-            self.settingsURL = settingsURL
-            self.userDataURL = userDataURL
-            self.dictionaryStoreURL = dictionaryStoreURL
-            self.bundledDictionaryURL = dictionaryURL
-            try reloadSettings()
-            let activeDictionaryURL = try WireTypeDictionaryStoreBridge.activeURL(
-                storeURL: dictionaryStoreURL,
-                bundledURL: dictionaryURL
-            )
-            engine = try WireTypeEngineBridge(
-                dictionaryURL: activeDictionaryURL,
-                userDataURL: userDataURL
-            )
+        guard startupError == nil else { return }
+        startServerIfNeeded()
+        startEngineIfNeeded()
+    }
 
+    private func startServerIfNeeded() {
+        guard server == nil, startupError == nil else { return }
+        NSLog("WireType IMK server starting")
+        do {
             guard let connectionName = Bundle.main.object(
                 forInfoDictionaryKey: "InputMethodConnectionName"
             ) as? String,
@@ -80,10 +50,80 @@ final class AppRuntime: NSObject {
                 NSAttributedString.Key.font: NSFont.systemFont(ofSize: 16),
             ])
             updateCandidateConfiguration()
-            NSLog("WireType runtime ready")
+            NSLog("WireType IMK server ready")
         } catch {
             startupError = error
-            NSLog("WireType failed to start: %@", String(describing: error))
+            NSLog("WireType IMK server failed to start: %@", String(describing: error))
+        }
+    }
+
+    private func startEngineIfNeeded() {
+        guard server != nil,
+              engine == nil,
+              !engineInitializationStarted,
+              startupError == nil
+        else { return }
+        guard let dictionaryURL = Bundle.main.url(
+            forResource: "wiretype-v1",
+            withExtension: "wtd"
+        ) else {
+            startupError = WireTypeBridgeError.message("Bundled runtime dictionary is missing")
+            return
+        }
+        engineInitializationStarted = true
+        NSLog("WireType engine starting")
+        DispatchQueue.global(qos: .userInitiated).async {
+            do {
+                let applicationSupport = try FileManager.default.url(
+                    for: .applicationSupportDirectory,
+                    in: .userDomainMask,
+                    appropriateFor: nil,
+                    create: true
+                )
+                let directory = applicationSupport.appendingPathComponent(
+                    "WireType",
+                    isDirectory: true
+                )
+                try FileManager.default.createDirectory(
+                    at: directory,
+                    withIntermediateDirectories: true
+                )
+                let settingsURL = directory.appendingPathComponent("settings.json")
+                let userDataURL = directory.appendingPathComponent("user.sqlite3")
+                let dictionaryStoreURL = directory.appendingPathComponent(
+                    "dictionaries",
+                    isDirectory: true
+                )
+                let load = try WireTypeSettingsBridge.load(from: settingsURL)
+                let activeDictionaryURL = try WireTypeDictionaryStoreBridge.activeURL(
+                    storeURL: dictionaryStoreURL,
+                    bundledURL: dictionaryURL
+                )
+                let engine = try WireTypeEngineBridge(
+                    dictionaryURL: activeDictionaryURL,
+                    userDataURL: userDataURL
+                )
+                DispatchQueue.main.async { [weak self] in
+                    guard let self else { return }
+                    self.settingsURL = settingsURL
+                    self.userDataURL = userDataURL
+                    self.dictionaryStoreURL = dictionaryStoreURL
+                    self.bundledDictionaryURL = dictionaryURL
+                    self.settings = load.settings
+                    self.engine = engine
+                    if let warning = load.warning {
+                        NSLog("WireType settings warning: %@", warning)
+                    }
+                    self.updateCandidateConfiguration()
+                    NSLog("WireType engine ready")
+                }
+            } catch {
+                DispatchQueue.main.async { [weak self] in
+                    guard let self else { return }
+                    self.startupError = error
+                    NSLog("WireType engine failed to start: %@", String(describing: error))
+                }
+            }
         }
     }
 

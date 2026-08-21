@@ -14,9 +14,10 @@ use windows::Win32::System::LibraryLoader::DisableThreadLibraryCalls;
 use windows::Win32::System::SystemServices::DLL_PROCESS_ATTACH;
 use windows::Win32::UI::Input::KeyboardAndMouse::{
     GetKeyState, VIRTUAL_KEY, VK_BACK, VK_CAPITAL, VK_CONTROL, VK_DELETE, VK_DOWN, VK_END,
-    VK_ESCAPE, VK_HOME, VK_LEFT, VK_LWIN, VK_MENU, VK_NEXT, VK_OEM_1, VK_OEM_2, VK_OEM_3, VK_OEM_4,
-    VK_OEM_5, VK_OEM_6, VK_OEM_7, VK_OEM_COMMA, VK_OEM_MINUS, VK_OEM_PERIOD, VK_OEM_PLUS, VK_PRIOR,
-    VK_RETURN, VK_RIGHT, VK_RWIN, VK_SHIFT, VK_SPACE, VK_UP,
+    VK_ESCAPE, VK_HOME, VK_LCONTROL, VK_LEFT, VK_LSHIFT, VK_LWIN, VK_MENU, VK_NEXT, VK_OEM_1,
+    VK_OEM_2, VK_OEM_4, VK_OEM_5, VK_OEM_6, VK_OEM_7, VK_OEM_COMMA, VK_OEM_MINUS, VK_OEM_PERIOD,
+    VK_OEM_PLUS, VK_PRIOR, VK_RCONTROL, VK_RETURN, VK_RIGHT, VK_RSHIFT, VK_RWIN, VK_SHIFT,
+    VK_SPACE, VK_UP,
 };
 use windows::Win32::UI::TextServices::{
     ITfComposition, ITfCompositionSink, ITfContext, ITfContextComposition, ITfDocumentMgr,
@@ -105,6 +106,7 @@ struct ServiceState {
     composition: Option<ITfComposition>,
     candidate_window: Option<CandidateWindow>,
     active_context: Option<ITfContext>,
+    modifier_tap: Option<ToggleShortcut>,
 }
 
 impl Default for ServiceState {
@@ -119,6 +121,7 @@ impl Default for ServiceState {
             composition: None,
             candidate_window: None,
             active_context: None,
+            modifier_tap: None,
         }
     }
 }
@@ -173,6 +176,7 @@ impl TextService_Impl {
         state.backend = Some(backend.clone());
         state.product_settings = product_settings.clone();
         state.session = EngineSession::new(product_settings.engine);
+        state.modifier_tap = None;
         state
             .session
             .handle_event(EngineEvent::FocusIn, backend.as_ref());
@@ -213,6 +217,7 @@ impl TextService_Impl {
         state.composition = None;
         state.candidate_window = None;
         state.active_context = None;
+        state.modifier_tap = None;
         crate::diagnostics::log("text_service deactivated");
         Ok(())
     }
@@ -262,16 +267,20 @@ impl ITfKeyEventSink_Impl for TextService_Impl {
         wparam: WPARAM,
         _lparam: LPARAM,
     ) -> Result<BOOL> {
-        let (settings, boundary_active) = {
-            let state = self.state.borrow();
+        let (settings, boundary_active, modifier_key) = {
+            let mut state = self.state.borrow_mut();
+            let shortcut = state.product_settings.toggle_shortcut;
+            let modifier_key =
+                note_modifier_tap_key_down(&mut state.modifier_tap, wparam, shortcut);
             (
                 state.product_settings.clone(),
                 state.product_settings.boundary_key_enabled
                     && !state.session.raw_input().is_empty(),
+                modifier_key,
             )
         };
-        if is_toggle_input_mode_shortcut(wparam, settings.toggle_shortcut) {
-            return Ok(true.into());
+        if modifier_key {
+            return Ok(false.into());
         }
         let Some(event) = key_event(wparam, settings.page_keys, boundary_active) else {
             return Ok(false.into());
@@ -279,24 +288,31 @@ impl ITfKeyEventSink_Impl for TextService_Impl {
         Ok(self.state.borrow().session.would_handle_key(event).into())
     }
 
-    fn OnTestKeyUp(&self, _pic: Ref<ITfContext>, _wparam: WPARAM, _lparam: LPARAM) -> Result<BOOL> {
-        Ok(false.into())
+    fn OnTestKeyUp(&self, _pic: Ref<ITfContext>, wparam: WPARAM, _lparam: LPARAM) -> Result<BOOL> {
+        let mut state = self.state.borrow_mut();
+        let shortcut = state.product_settings.toggle_shortcut;
+        let should_toggle = modifier_tap_should_toggle(state.modifier_tap, wparam, shortcut);
+        if is_modifier_tap_key(wparam, shortcut) && !should_toggle {
+            state.modifier_tap = None;
+        }
+        Ok(should_toggle.into())
     }
 
     fn OnKeyDown(&self, pic: Ref<ITfContext>, wparam: WPARAM, _lparam: LPARAM) -> Result<BOOL> {
-        let (settings, boundary_active) = {
-            let state = self.state.borrow();
+        let (settings, boundary_active, modifier_key) = {
+            let mut state = self.state.borrow_mut();
+            let shortcut = state.product_settings.toggle_shortcut;
+            let modifier_key =
+                note_modifier_tap_key_down(&mut state.modifier_tap, wparam, shortcut);
             (
                 state.product_settings.clone(),
                 state.product_settings.boundary_key_enabled
                     && !state.session.raw_input().is_empty(),
+                modifier_key,
             )
         };
-        if is_toggle_input_mode_shortcut(wparam, settings.toggle_shortcut) {
-            let context = pic.ok()?.clone();
-            self.request_event(&context, EngineEvent::ToggleInputMode)?;
-            self.state.borrow_mut().active_context = Some(context);
-            return Ok(true.into());
+        if modifier_key {
+            return Ok(false.into());
         }
         let Some(event) = key_event(wparam, settings.page_keys, boundary_active) else {
             return Ok(false.into());
@@ -310,8 +326,21 @@ impl ITfKeyEventSink_Impl for TextService_Impl {
         Ok(true.into())
     }
 
-    fn OnKeyUp(&self, _pic: Ref<ITfContext>, _wparam: WPARAM, _lparam: LPARAM) -> Result<BOOL> {
-        Ok(false.into())
+    fn OnKeyUp(&self, pic: Ref<ITfContext>, wparam: WPARAM, _lparam: LPARAM) -> Result<BOOL> {
+        let should_toggle = {
+            let mut state = self.state.borrow_mut();
+            let shortcut = state.product_settings.toggle_shortcut;
+            let should_toggle = modifier_tap_should_toggle(state.modifier_tap, wparam, shortcut);
+            state.modifier_tap = None;
+            should_toggle
+        };
+        if !should_toggle {
+            return Ok(false.into());
+        }
+        let context = pic.ok()?.clone();
+        self.request_event(&context, EngineEvent::ToggleInputMode)?;
+        self.state.borrow_mut().active_context = Some(context);
+        Ok(true.into())
     }
 
     fn OnPreservedKey(&self, _pic: Ref<ITfContext>, _rguid: *const GUID) -> Result<BOOL> {
@@ -388,6 +417,7 @@ impl TextService_Impl {
         if state.product_settings != product_settings {
             state.product_settings = product_settings.clone();
             state.session = EngineSession::new(product_settings.engine);
+            state.modifier_tap = None;
             crate::diagnostics::log("settings reloaded");
         }
         if let Some(backend) = state.backend.clone() {
@@ -715,18 +745,47 @@ fn key_event(wparam: WPARAM, page_keys: PageKeyBinding, boundary_active: bool) -
     Some(KeyEvent { key, modifiers })
 }
 
-fn is_toggle_input_mode_shortcut(wparam: WPARAM, shortcut: ToggleShortcut) -> bool {
-    if shortcut == ToggleShortcut::Disabled {
-        return false;
-    }
+fn is_modifier_tap_key(wparam: WPARAM, shortcut: ToggleShortcut) -> bool {
     let Ok(value) = u16::try_from(wparam.0) else {
         return false;
     };
-    if VIRTUAL_KEY(value) != VK_OEM_3 {
+    let key = VIRTUAL_KEY(value);
+    match shortcut {
+        ToggleShortcut::Control => key == VK_CONTROL || key == VK_LCONTROL || key == VK_RCONTROL,
+        ToggleShortcut::Shift => key == VK_SHIFT || key == VK_LSHIFT || key == VK_RSHIFT,
+        ToggleShortcut::Disabled => false,
+    }
+}
+
+fn note_modifier_tap_key_down(
+    tracked: &mut Option<ToggleShortcut>,
+    wparam: WPARAM,
+    shortcut: ToggleShortcut,
+) -> bool {
+    if !is_modifier_tap_key(wparam, shortcut) {
+        *tracked = None;
         return false;
     }
     let modifiers = current_modifiers();
-    modifiers.control && !modifiers.alt && !modifiers.command
+    let no_other_modifiers = match shortcut {
+        ToggleShortcut::Control => !modifiers.shift && !modifiers.alt && !modifiers.command,
+        ToggleShortcut::Shift => !modifiers.control && !modifiers.alt && !modifiers.command,
+        ToggleShortcut::Disabled => false,
+    };
+    if tracked.is_none() && no_other_modifiers {
+        *tracked = Some(shortcut);
+    } else {
+        *tracked = None;
+    }
+    true
+}
+
+fn modifier_tap_should_toggle(
+    tracked: Option<ToggleShortcut>,
+    wparam: WPARAM,
+    shortcut: ToggleShortcut,
+) -> bool {
+    tracked == Some(shortcut) && is_modifier_tap_key(wparam, shortcut)
 }
 
 fn current_modifiers() -> KeyModifiers {

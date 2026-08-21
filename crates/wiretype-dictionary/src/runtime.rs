@@ -9,8 +9,8 @@ use memmap2::{Mmap, MmapOptions};
 use serde::Serialize;
 use sha2::{Digest, Sha256};
 use wiretype_core::{
-    QueryCandidate, QueryOptions, QueryResult, RankKey, adjusted_frequency, query_match_cost,
-    segment_rank, tier_rank,
+    QueryCandidate, QueryMatch, QueryOptions, QueryResult, RankKey, adjusted_frequency,
+    query_match, query_match_cost, segment_rank, tier_rank,
 };
 
 const MAGIC: &[u8; 8] = b"WTYPEIDX";
@@ -91,6 +91,7 @@ pub struct RuntimeDictionary {
 #[derive(Clone, Debug)]
 struct RuntimeMatch {
     candidate_index: usize,
+    skip_cost: usize,
     wildcard_cost: u32,
     remaining_code_length: usize,
     segment_rank: u8,
@@ -252,7 +253,7 @@ impl RuntimeDictionary {
         if wildcard_count <= 2 {
             return self.query_prefix_groups(&normalized, wildcard_count, options);
         }
-        self.query_scanned_wildcards(&normalized, wildcard_count, options)
+        self.query_scanned_wildcards(&normalized, options)
     }
 
     fn query_prefix_groups(
@@ -271,7 +272,10 @@ impl RuntimeDictionary {
                 for candidate_index in self.prefix_range(prefix) {
                     self.retain_candidate(
                         candidate_index,
-                        wildcard_cost,
+                        QueryMatch {
+                            skip_cost: 0,
+                            wildcard_cost,
+                        },
                         query_length,
                         options,
                         &mut ordered,
@@ -283,51 +287,37 @@ impl RuntimeDictionary {
                 break;
             }
         }
+        if ordered.len() < options.limit && query.bytes().any(|character| character != b'u') {
+            self.retain_relaxed_candidates(query, options, &mut ordered, &mut retained_by_text);
+        }
         self.matches_to_results(ordered.into_values())
     }
 
-    fn query_scanned_wildcards(
-        &self,
-        query: &str,
-        wildcard_count: u32,
-        options: QueryOptions,
-    ) -> Vec<QueryResult> {
-        let group_count = wildcard_count as usize + 1;
-        let mut ordered_groups: Vec<BTreeMap<RankKey, RuntimeMatch>> =
-            (0..group_count).map(|_| BTreeMap::new()).collect();
-        let mut text_groups: Vec<HashMap<&str, RankKey>> =
-            (0..group_count).map(|_| HashMap::new()).collect();
+    fn query_scanned_wildcards(&self, query: &str, options: QueryOptions) -> Vec<QueryResult> {
+        let mut ordered: BTreeMap<RankKey, RuntimeMatch> = BTreeMap::new();
+        let mut retained_by_text: HashMap<&str, RankKey> = HashMap::new();
 
         for candidate_index in 0..self.candidate_count() {
             let candidate = self.candidate(candidate_index);
             let Some(wildcard_cost) = query_match_cost(query, candidate.code()) else {
                 continue;
             };
-            let group = wildcard_cost as usize;
             self.retain_candidate(
                 candidate_index,
-                wildcard_cost,
+                QueryMatch {
+                    skip_cost: 0,
+                    wildcard_cost,
+                },
                 query.len(),
                 options,
-                &mut ordered_groups[group],
-                &mut text_groups[group],
+                &mut ordered,
+                &mut retained_by_text,
             );
         }
-
-        let mut matches: Vec<_> = ordered_groups
-            .into_iter()
-            .flat_map(BTreeMap::into_values)
-            .collect();
-        matches.sort_unstable_by(|left, right| left.rank_key.cmp(&right.rank_key));
-        let mut seen = HashSet::with_capacity(options.limit);
-        self.matches_to_results(
-            matches
-                .into_iter()
-                .filter(|matched| seen.insert(self.candidate(matched.candidate_index).text())),
-        )
-        .into_iter()
-        .take(options.limit)
-        .collect()
+        if ordered.len() < options.limit && query.bytes().any(|character| character != b'u') {
+            self.retain_relaxed_candidates(query, options, &mut ordered, &mut retained_by_text);
+        }
+        self.matches_to_results(ordered.into_values())
     }
 
     fn query_all_wildcards(&self, query_length: usize, options: QueryOptions) -> Vec<QueryResult> {
@@ -342,6 +332,7 @@ impl RuntimeDictionary {
             }
             output.push(QueryResult {
                 candidate: candidate.to_owned(),
+                skip_cost: 0,
                 wildcard_cost: query_match_cost(&query, candidate.code())
                     .expect("validated all-wildcard entry must match"),
                 remaining_code_length: candidate.code().len().saturating_sub(query_length),
@@ -358,7 +349,7 @@ impl RuntimeDictionary {
     fn retain_candidate<'a>(
         &'a self,
         candidate_index: usize,
-        wildcard_cost: u32,
+        query_match: QueryMatch,
         query_length: usize,
         options: QueryOptions,
         ordered: &mut BTreeMap<RankKey, RuntimeMatch>,
@@ -370,10 +361,11 @@ impl RuntimeDictionary {
         }
         let segment_rank = segment_rank(query_length, candidate.initials_length());
         let remaining_code_length = candidate.code().len().saturating_sub(query_length);
-        let rank_key = runtime_rank_key(candidate, query_length, wildcard_cost);
+        let rank_key = runtime_rank_key(candidate, query_length, query_match);
         let current = RuntimeMatch {
             candidate_index,
-            wildcard_cost,
+            skip_cost: query_match.skip_cost,
+            wildcard_cost: query_match.wildcard_cost,
             remaining_code_length,
             segment_rank,
             rank_key,
@@ -402,6 +394,78 @@ impl RuntimeDictionary {
         ordered.insert(current.rank_key.clone(), current);
     }
 
+    fn retain_relaxed_candidates<'a>(
+        &'a self,
+        query: &str,
+        options: QueryOptions,
+        ordered: &mut BTreeMap<RankKey, RuntimeMatch>,
+        retained_by_text: &mut HashMap<&'a str, RankKey>,
+    ) {
+        for initials_length in 2..query.len() {
+            if options
+                .required_initials_length
+                .is_some_and(|required| required != initials_length)
+            {
+                continue;
+            }
+            let initials_query = &query[..initials_length];
+            let wildcard_count = initials_query
+                .bytes()
+                .filter(|character| *character == b'u')
+                .count();
+            if wildcard_count <= 2 {
+                let groups = expanded_prefix_groups(initials_query, wildcard_count);
+                for prefix in groups.iter().flatten() {
+                    for candidate_index in self.prefix_range(prefix) {
+                        let candidate = self.candidate(candidate_index);
+                        if candidate.initials_length() != initials_length {
+                            continue;
+                        }
+                        let Some(query_match) =
+                            query_match(query, candidate.code(), candidate.initials_length())
+                        else {
+                            continue;
+                        };
+                        if query_match.skip_cost == 0 {
+                            continue;
+                        }
+                        self.retain_candidate(
+                            candidate_index,
+                            query_match,
+                            query.len(),
+                            options,
+                            ordered,
+                            retained_by_text,
+                        );
+                    }
+                }
+            } else {
+                for candidate_index in 0..self.candidate_count() {
+                    let candidate = self.candidate(candidate_index);
+                    if candidate.initials_length() != initials_length {
+                        continue;
+                    }
+                    let Some(query_match) =
+                        query_match(query, candidate.code(), candidate.initials_length())
+                    else {
+                        continue;
+                    };
+                    if query_match.skip_cost == 0 {
+                        continue;
+                    }
+                    self.retain_candidate(
+                        candidate_index,
+                        query_match,
+                        query.len(),
+                        options,
+                        ordered,
+                        retained_by_text,
+                    );
+                }
+            }
+        }
+    }
+
     fn matches_to_results(
         &self,
         matches: impl IntoIterator<Item = RuntimeMatch>,
@@ -410,6 +474,7 @@ impl RuntimeDictionary {
             .into_iter()
             .map(|matched| QueryResult {
                 candidate: self.candidate(matched.candidate_index).to_owned(),
+                skip_cost: matched.skip_cost,
                 wildcard_cost: matched.wildcard_cost,
                 remaining_code_length: matched.remaining_code_length,
                 segment_rank: matched.segment_rank,
@@ -498,7 +563,14 @@ impl RuntimeDictionary {
                 let candidate = self.candidate(index);
                 let cost = query_match_cost(&query, candidate.code())
                     .context("runtime wildcard index contains a non-match")?;
-                let key = runtime_rank_key(candidate, query_length, cost);
+                let key = runtime_rank_key(
+                    candidate,
+                    query_length,
+                    QueryMatch {
+                        skip_cost: 0,
+                        wildcard_cost: cost,
+                    },
+                );
                 if let Some(previous) = &previous_key {
                     ensure!(previous <= &key, "runtime wildcard ranking is not sorted");
                 }
@@ -949,7 +1021,14 @@ fn build_all_wildcard_rankings(
             .filter_map(|(candidate_index, candidate)| {
                 query_match_cost(&query, &candidate.code).map(|wildcard_cost| {
                     (
-                        owned_rank_key(candidate, query_length, wildcard_cost),
+                        owned_rank_key(
+                            candidate,
+                            query_length,
+                            QueryMatch {
+                                skip_cost: 0,
+                                wildcard_cost,
+                            },
+                        ),
                         candidate_index,
                     )
                 })
@@ -963,10 +1042,15 @@ fn build_all_wildcard_rankings(
     })
 }
 
-fn owned_rank_key(candidate: &QueryCandidate, query_length: usize, wildcard_cost: u32) -> RankKey {
+fn owned_rank_key(
+    candidate: &QueryCandidate,
+    query_length: usize,
+    query_match: QueryMatch,
+) -> RankKey {
     let segment_rank = segment_rank(query_length, candidate.initials_length);
     RankKey {
-        wildcard_cost,
+        skip_cost: query_match.skip_cost,
+        wildcard_cost: query_match.wildcard_cost,
         match_cost: candidate.match_cost,
         tier_rank: tier_rank(&candidate.tier),
         negative_adjusted_frequency: -adjusted_frequency(candidate.frequency, segment_rank),
@@ -979,11 +1063,12 @@ fn owned_rank_key(candidate: &QueryCandidate, query_length: usize, wildcard_cost
 fn runtime_rank_key(
     candidate: CandidateView<'_>,
     query_length: usize,
-    wildcard_cost: u32,
+    query_match: QueryMatch,
 ) -> RankKey {
     let segment_rank = segment_rank(query_length, candidate.initials_length());
     RankKey {
-        wildcard_cost,
+        skip_cost: query_match.skip_cost,
+        wildcard_cost: query_match.wildcard_cost,
         match_cost: candidate.match_cost(),
         tier_rank: tier_rank(candidate.tier()),
         negative_adjusted_frequency: -adjusted_frequency(candidate.frequency(), segment_rank),
@@ -1237,6 +1322,45 @@ mod tests {
         assert_eq!(results[0].candidate.text, "月");
         assert_eq!(results[0].wildcard_cost, 0);
         assert_eq!(runtime.candidates_for_text("明")[0].code, "mry");
+        fs::remove_file(path).unwrap();
+    }
+
+    #[test]
+    fn compiled_runtime_supports_relaxed_phrase_shape_matching() {
+        let mut exact = candidate(0, "外套款", "wtka", 1);
+        exact.initials_length = 2;
+        exact.kind = "phrase".to_owned();
+        exact.tier = "core".to_owned();
+        let mut problem = candidate(1, "问题", "wtmskyrp", 100_000);
+        problem.initials_length = 2;
+        problem.kind = "phrase".to_owned();
+        problem.tier = "core".to_owned();
+        let path = temporary_path("relaxed-shape");
+        compile_runtime_dictionary(&path, 4, &[exact, problem]).unwrap();
+        let runtime = RuntimeDictionary::open(&path).unwrap();
+
+        let results = runtime.query(
+            "wtk",
+            QueryOptions {
+                script_mode: ScriptMode::All,
+                ..QueryOptions::default()
+            },
+        );
+        assert_eq!(results[0].candidate.text, "外套款");
+        assert_eq!(results[1].candidate.text, "问题");
+        assert_eq!(results[1].skip_cost, 2);
+        assert_eq!(
+            runtime.query(
+                "wtrp",
+                QueryOptions {
+                    script_mode: ScriptMode::All,
+                    ..QueryOptions::default()
+                },
+            )[0]
+            .candidate
+            .text,
+            "问题"
+        );
         fs::remove_file(path).unwrap();
     }
 

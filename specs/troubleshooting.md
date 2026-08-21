@@ -12,9 +12,14 @@
 2. 确认 app 能通过 `codesign --verify --deep --strict`；
 3. 打开“系统设置 → 键盘 → 文本输入 → 编辑”；
 4. 在简体中文或第三方输入法列表中明确添加 WireType；
-5. 添加成功后，再用菜单栏输入法菜单或系统已配置的切换键选择它。
+5. 添加成功后，先从菜单栏输入法菜单直接选择一次 WireType；
+6. 此后再使用系统已配置的切换键。macOS 的 `Control + Space` 默认动作是“选择上一个输入源”，新加入的 WireType 尚未成为最近输入源时，它可能仍只在原来的两个输入源之间切换。
 
 `TISRegisterInputSource`/`TISEnableInputSource` 返回成功不等于用户已经在系统设置中添加，也不等于它是当前输入源。
+
+`wiretype-register` 的查询和选择模式不会再隐式调用 enable；重复安装也只会在 TIS 确认尚未启用时请求一次授权，避免仅为诊断反复弹出“Allow wiretype-register to enable WireType”。
+
+若 WireType 已在输入法菜单中出现但呈灰色，先保存工作并注销、重新登录一次。macOS 会在登录时重建 Text Services、`IMKLaunchAgent` 和每个文稿的输入上下文缓存；反复点击 Allow、重复 enable 或删除重加不能代替这一步。重新登录后应先在 TextEdit 正文中放置光标，再从菜单选择 WireType。
 
 ### 能看到但没有输入
 
@@ -24,13 +29,15 @@
 - 打开 WireType 设置，导出诊断包；
 - 若候选窗口异常关闭，按 Escape 或重新聚焦后再输入；核心会清空旧 composition。
 
+macOS 26 的 `IMKLaunchAgent` 可能在输入法 XPC endpoint 尚未就绪时记录 `unrecognized 'InputMethodConnectionName' value`；人工 smoke client 对已正常工作的输入法也可能触发同一条日志。不要只凭这一行判断连接失败，应继续确认后续是否出现 endpoint 注册和 `Activate Server`。
+
 ### 升级或回滚
 
 `install.sh` 会把每个 app 保存到内容哈希标识的不可变版本目录，再原子替换活动 app；注册失败时恢复上一份。运行 `rollback.sh` 可显式切回上一版。词典更新与 app 更新彼此独立，设置页也可单独回滚 WTD。
 
 `uninstall.sh` 默认把输入法 app 移入废纸篓并保留设置、词典、学习和 app 回滚历史。只有显式传入 `--purge-app-history` 或 `--remove-user-data` 才清理对应内容，删除个人数据前应先导出需要保留的用户词。
 
-正式发布包必须是 universal、Developer ID 签名并经过 Apple 公证；Apple Development 包只用于本机开发测试。
+正式发布包必须是 universal、Developer ID 签名并经过 Apple 公证；Apple Development 或 ad-hoc 包只用于本机开发测试。
 
 ## Windows
 

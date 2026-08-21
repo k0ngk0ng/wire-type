@@ -6,6 +6,7 @@ import InputMethodKit
 final class WireTypeInputController: IMKInputController {
     private var bridge: WireTypeSessionBridge?
     private var latestUpdate: WireTypeUpdate?
+    private var modifierTapTracker = WireTypeModifierTapTracker()
 
     override init!(server: IMKServer!, delegate: Any!, client inputClient: Any!) {
         NSLog("WireType input controller initializing")
@@ -24,14 +25,16 @@ final class WireTypeInputController: IMKInputController {
     }
 
     override func recognizedEvents(_ sender: Any!) -> Int {
-        Int(NSEvent.EventTypeMask.keyDown.rawValue)
+        Int(NSEvent.EventTypeMask.keyDown.union(.flagsChanged).rawValue)
     }
 
     override func activateServer(_ sender: Any!) {
         NSLog("WireType input controller activated")
+        modifierTapTracker.reset()
         do {
             bridge = try AppRuntime.shared.makeSession()
         } catch {
+            bridge = nil
             NSLog("WireType settings reload failed: %@", String(describing: error))
         }
         _ = apply(event: ["type": "focus-in"], client: sender)
@@ -39,22 +42,27 @@ final class WireTypeInputController: IMKInputController {
 
     override func deactivateServer(_ sender: Any!) {
         NSLog("WireType input controller deactivated")
+        modifierTapTracker.reset()
         _ = apply(event: ["type": "focus-out"], client: sender)
         AppRuntime.shared.candidates?.hide()
     }
 
     @objc(handleEvent:client:)
     override func handle(_ event: NSEvent!, client sender: Any!) -> Bool {
-        guard let event, event.type == .keyDown else { return false }
+        guard let event else { return false }
+        if event.type == .flagsChanged {
+            return handleModifierFlagsChanged(event, client: sender)
+        }
+        guard event.type == .keyDown else { return false }
+        modifierTapTracker.noteKeyDown()
         NSLog("WireType received key event")
+        // Engine loads on a background queue; without this guard, keys pressed
+        // during boot fall through to the client and appear as raw letters.
+        if AppRuntime.shared.engine == nil {
+            return AppRuntime.shared.startupError == nil
+        }
         if latestUpdate?.compositionVisible != true {
             refreshSurroundingText(from: sender)
-        }
-        if AppRuntime.shared.settings.toggleShortcut == .controlBackquote,
-           event.modifierFlags.contains(.control),
-           event.charactersIgnoringModifiers == "`"
-        {
-            return apply(event: ["type": "toggle-input-mode"], client: sender)
         }
         guard let engineEvent = engineEvent(from: event) else { return false }
         return apply(event: engineEvent, client: sender)
@@ -114,9 +122,12 @@ final class WireTypeInputController: IMKInputController {
         tutorialItem.target = AppRuntime.shared
         menu.addItem(tutorialItem)
         menu.addItem(.separator())
-        let shortcutTitle = AppRuntime.shared.settings.toggleShortcut == .controlBackquote
-            ? "内部中英文切换：Control + `"
-            : "内部中英文切换快捷键：已关闭"
+        let shortcutTitle: String
+        switch AppRuntime.shared.settings.toggleShortcut {
+        case .control: shortcutTitle = "内部中英文切换：轻按 Control"
+        case .shift: shortcutTitle = "内部中英文切换：轻按 Shift"
+        case .disabled: shortcutTitle = "内部中英文切换快捷键：已关闭"
+        }
         let item = NSMenuItem(
             title: shortcutTitle,
             action: nil,
@@ -127,8 +138,18 @@ final class WireTypeInputController: IMKInputController {
         return menu
     }
 
+    private func handleModifierFlagsChanged(_ event: NSEvent, client sender: Any?) -> Bool {
+        let shouldToggle = modifierTapTracker.handleFlagsChanged(
+            keyCode: event.keyCode,
+            modifierFlags: event.modifierFlags,
+            shortcut: AppRuntime.shared.settings.toggleShortcut
+        )
+        guard shouldToggle else { return false }
+        return apply(event: ["type": "toggle-input-mode"], client: sender)
+    }
+
     private func apply(event: [String: Any], client sender: Any?) -> Bool {
-        guard let bridge else { return false }
+        guard let bridge = sessionBridge() else { return false }
         do {
             let update = try bridge.handle(event)
             latestUpdate = update
@@ -149,7 +170,9 @@ final class WireTypeInputController: IMKInputController {
     }
 
     private func refreshSurroundingText(from sender: Any?) {
-        guard let bridge, let client = sender as? NSTextInputClient else { return }
+        guard let bridge = sessionBridge(),
+              let client = sender as? NSTextInputClient
+        else { return }
         let selection = client.selectedRange()
         guard selection.location != NSNotFound else { return }
         let start = selection.location > 64 ? selection.location - 64 : 0
@@ -166,6 +189,20 @@ final class WireTypeInputController: IMKInputController {
             ])
         } catch {
             NSLog("WireType surrounding text refresh failed: %@", String(describing: error))
+        }
+    }
+
+    private func sessionBridge() -> WireTypeSessionBridge? {
+        if let bridge {
+            return bridge
+        }
+        do {
+            let created = try AppRuntime.shared.makeSession()
+            bridge = created
+            return created
+        } catch {
+            NSLog("WireType session is not ready: %@", String(describing: error))
+            return nil
         }
     }
 
@@ -201,8 +238,8 @@ final class WireTypeInputController: IMKInputController {
     }
 
     private func displayText(for candidate: WireTypeCandidate) -> String {
-        if AppRuntime.shared.settings.showCodeHints, !candidate.annotation.isEmpty {
-            return "\(candidate.text)    \(candidate.annotation)"
+        if AppRuntime.shared.settings.showCodeHints, !candidate.code.isEmpty {
+            return "\(candidate.text)    \(candidate.code)"
         }
         return candidate.text
     }

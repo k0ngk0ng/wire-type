@@ -195,3 +195,5 @@ if [[ -n ${previous_id} ]]; then
   echo "Previous immutable version retained as ${previous_id}; run rollback.sh to restore it."
 fi
 echo "Enable it in System Settings > Keyboard > Text Input > Edit."
+echo "Then select WireType once from the menu bar; Control-Space chooses the previous input source."
+echo "If WireType is dimmed in the input menu, log out and back in once; do not repeatedly enable or remove it."

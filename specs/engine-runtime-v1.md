@@ -83,9 +83,9 @@ Windows 文件名仍为 `user-v1.sqlite3`，内部 SQLite schema 已为 v2；后
 - 简体/繁体/全部；
 - 扩展词、专名、学习和标点；
 - PageUp/PageDown、减号等号、方括号三组翻页键；
-- `Control + 反引号` 或关闭内部切换；
+- 轻按一次 `Control`（默认）、轻按一次 `Shift` 或关闭内部切换；组合键不会触发切换；
 - 系统/亮色/暗色候选主题；
-- 编码提示、可选边界键、教程完成状态。
+- 编码提示、可选边界键、教程完成状态；旧 `control-backquote` 配置会迁移为轻按 `Control`。
 
 保存使用临时文件、fsync、原子替换和上一份备份；旧 engine-only JSON 会迁移，未来 schema 会被安全拒绝，损坏文件降级默认值并返回 warning。
 

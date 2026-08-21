@@ -830,6 +830,7 @@ mod tests {
                     match_cost: 0,
                     explanation: String::new(),
                 },
+                skip_cost: 0,
                 wildcard_cost: 0,
                 remaining_code_length: 1,
                 segment_rank: 0,

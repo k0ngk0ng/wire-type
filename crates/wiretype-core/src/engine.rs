@@ -723,6 +723,7 @@ fn apply_context_ranking(
         let left_candidate = &left.2.candidate;
         let right_candidate = &right.2.candidate;
         (
+            left.2.skip_cost,
             left.2.wildcard_cost,
             left_candidate.match_cost,
             tier_rank(&left_candidate.tier),
@@ -733,6 +734,7 @@ fn apply_context_ranking(
             left_candidate.stable_id,
         )
             .cmp(&(
+                right.2.skip_cost,
                 right.2.wildcard_cost,
                 right_candidate.match_cost,
                 tier_rank(&right_candidate.tier),
@@ -883,6 +885,7 @@ mod tests {
                         match_cost: 0,
                         explanation: String::new(),
                     },
+                    skip_cost: 0,
                     wildcard_cost: 0,
                     remaining_code_length: 1,
                     segment_rank: 0,
@@ -931,6 +934,7 @@ mod tests {
                         match_cost: 0,
                         explanation: String::new(),
                     },
+                    skip_cost: 0,
                     wildcard_cost: 0,
                     remaining_code_length: 1,
                     segment_rank: 1,
@@ -975,6 +979,7 @@ mod tests {
                     match_cost: 0,
                     explanation: String::new(),
                 },
+                skip_cost: 0,
                 wildcard_cost,
                 remaining_code_length: 2,
                 segment_rank: 0,
